@@ -66,7 +66,7 @@ export default function Motion() {
           const delay = inView(el) ? d : 0;
           gsap.set(el, { autoAlpha: 1 });
           const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "sl" });
-          gsap.from(split.lines, { yPercent: 115, duration: 1.15, stagger: 0.09, delay, scrollTrigger: { trigger: el, start: "top 90%", once: true }, onComplete: () => split.revert() });
+          gsap.from(split.lines, { yPercent: 110, duration: 1, stagger: 0.08, delay, scrollTrigger: { trigger: el, start: "top 90%", once: true }, onComplete: () => split.revert() });
         });
         ScrollTrigger.refresh();
       }));
@@ -77,26 +77,26 @@ export default function Motion() {
         const media = hero.querySelector(".page-hero-media");
         const img = media?.querySelector("img");
         const tl = gsap.timeline({ delay: d });
-        if (media) tl.from(media, { clipPath: "inset(0% 0% 0% 100%)", duration: 1.5, ease: "apio" }, 0);
-        if (img) tl.from(img, { scale: 1.35, duration: 1.9 }, 0);
+        if (media) tl.from(media, { clipPath: "inset(0% 0% 0% 100%)", duration: 1.1, ease: "apio" }, 0);
+        if (img) tl.from(img, { scale: 1.15, duration: 1.5 }, 0);
         if (h1) {
           const s = SplitText.create(h1, { type: "chars,words", mask: "chars", charsClass: "sc" });
-          tl.from(s.chars, { yPercent: 120, duration: 1.1, stagger: 0.035, onComplete: () => s.revert() }, 0.35);
+          tl.from(s.chars, { yPercent: 120, duration: 0.9, stagger: 0.025, onComplete: () => s.revert() }, 0.25);
         }
-        tl.from(hero.querySelector(".kicker"), { opacity: 0, y: 12, duration: 0.8 }, 0.6);
+        tl.from(hero.querySelector(".kicker"), { opacity: 0, y: 12, duration: 0.7 }, 0.45);
         if (img) gsap.to(img, { yPercent: 12, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
         const text = hero.querySelector(".page-hero-text");
         if (text) gsap.to(text, { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
       });
 
       // 3) Bilder: Clip-Reveal von unten (das Bild füllt den Rahmen immer ganz, ohne Lücken)
-      $$(".photo, .journey-img, .tab-media, .contact-media", main).filter((el) => !own(el)).forEach((fig) => {
+      $$(".photo, .journey-img, .tab-media, .contact-media", main).filter((el) => !own(el) && !el.classList.contains("reveal-img")).forEach((fig) => {
         claim(fig);
         const img = fig.querySelector("img");
         const delay = inView(fig) ? d : 0;
-        gsap.from(fig, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "apio", delay, scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
+        gsap.from(fig, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, ease: "apio", delay, scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
         if (!img) return;
-        gsap.from(img, { scale: 1.3, duration: 1.8, delay, scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
+        gsap.from(img, { scale: 1.12, duration: 1.4, delay, scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
       });
 
       // 4) Parallaxe über data-speed (z. B. 0.2 = langsamer, -0.2 = Gegenrichtung)
@@ -169,17 +169,17 @@ export default function Motion() {
         });
       });
 
-      // 11) Chips fallen wie Sticker ein, Sedcard-Zeilen und Wochenbalken nacheinander
+      // 11) Chips steigen nacheinander auf, Sedcard-Zeilen und Wochenbalken nacheinander
       $$(".chips", main).filter((el) => !own(el)).forEach((list) => {
         claim(list);
-        gsap.from(list.children, { y: 50, opacity: 0, rotation: () => gsap.utils.random(-14, 14), duration: 1, stagger: 0.06, ease: "back.out(1.6)", scrollTrigger: { trigger: list, start: "top 88%", once: true } });
+        gsap.from(list.children, { y: 18, opacity: 0, duration: 0.7, stagger: 0.04, scrollTrigger: { trigger: list, start: "top 88%", once: true } });
       });
       $$(".sedcard", main).forEach((dl) => {
         claim(dl);
-        gsap.from(dl.children, { x: -24, opacity: 0, duration: 0.9, stagger: 0.07, delay: inView(dl) ? d : 0, scrollTrigger: { trigger: dl, start: "top 88%", once: true } });
+        gsap.from(dl.children, { x: -16, opacity: 0, duration: 0.7, stagger: 0.06, delay: inView(dl) ? d : 0, scrollTrigger: { trigger: dl, start: "top 88%", once: true } });
       });
       $$(".week", main).forEach((w) => {
-        gsap.from(w.children, { scaleY: 0, transformOrigin: "bottom", duration: 0.9, stagger: 0.1, ease: "back.out(1.4)", scrollTrigger: { trigger: w, start: "top 90%", once: true } });
+        gsap.from(w.children, { scaleY: 0, transformOrigin: "bottom", duration: 0.8, stagger: 0.08, scrollTrigger: { trigger: w, start: "top 90%", once: true } });
       });
 
       const tickers: (() => void)[] = [];
@@ -190,7 +190,7 @@ export default function Motion() {
         let dir = 1;
         ScrollTrigger.create({
           trigger: track, start: "top bottom", end: "bottom top",
-          onUpdate: (self) => { boost = gsap.utils.clamp(-5, 5, self.getVelocity() / 300); dir = self.direction; },
+          onUpdate: (self) => { boost = gsap.utils.clamp(-3, 3, self.getVelocity() / 400); dir = self.direction; },
         });
         loop.totalTime(loop.duration() * 200); // Puffer, damit auch Rückwärtslaufen endlos geht
         const tick = () => { loop.timeScale(dir * (1 + Math.abs(boost))); boost *= 0.92; };

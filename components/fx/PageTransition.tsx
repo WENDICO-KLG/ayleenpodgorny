@@ -3,37 +3,38 @@
 import type Lenis from "lenis";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BRAND } from "@/lib/site";
 
-type Phase = "initial" | "idle" | "cover" | "reveal";
-const COVER_MS = 800; // Vorhang fährt hoch
-const HOLD_MS = 450; // Name bleibt kurz stehen
-const SETTLE_MS = 250; // neue Seite rendern lassen
-const REVEAL_MS = 850; // Vorhang fährt weg
+type Phase = "idle" | "cover" | "reveal";
+export const COVER_MS = 260; // Vorhang fährt hoch
+export const REVEAL_MS = 300; // Vorhang gibt die neue Seite frei
+const FAILSAFE_MS = 2500; // falls die Route nicht wechselt (Fehler, gleiche Seite), Vorhang trotzdem öffnen
 
-// Seitenübergang: Bordeaux-Vorhang deckt den Bildschirm ab, in der Mitte steht
-// "Ayleen Podgorny", dann wird navigiert und der Vorhang zieht nach oben weg.
-// Beim ersten Laden zeigt derselbe Vorhang kurz den Namen (reines CSS, auch ohne JS).
+// Kurzer Seitenübergang (< 600 ms): Weinrot-Vorhang mit Monogramm deckt ab, es wird navigiert,
+// der Vorhang zieht nach oben weg. Beim ersten Laden gibt es keinen Vorhang (Hero erscheint sofort).
 export default function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
-  const [phase, setPhase] = useState<Phase>("initial");
+  const [phase, setPhase] = useState<Phase>("idle");
   const pending = useRef<string | null>(null);
   const timers = useRef<number[]>([]);
 
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
 
-  // Erstes Laden: CSS-Animation blendet aus, danach in den Ruhezustand
-  useEffect(() => {
-    later(() => setPhase((p) => (p === "initial" ? "idle" : p)), 1900);
-    const t = timers.current;
-    return () => t.forEach(clearTimeout);
-  }, []);
+  const reveal = () => {
+    clear();
+    setPhase("reveal");
+    later(() => { setPhase("idle"); pending.current = null; }, REVEAL_MS);
+  };
+
+  useEffect(() => clear, []);
 
   // Klicks auf interne Links abfangen (Capture-Phase, vor dem Next-Link-Handler)
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onClick = (e: MouseEvent) => {
-      if (reduced || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (reduced.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as HTMLElement).closest("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const href = a.getAttribute("href");
@@ -44,11 +45,14 @@ export default function PageTransition() {
       e.stopPropagation();
       if (pending.current) return;
       pending.current = url.pathname + url.search + url.hash;
+      router.prefetch(pending.current);
       setPhase("cover");
-      later(() => router.push(pending.current!, { scroll: false }), COVER_MS + HOLD_MS);
+      later(() => router.push(pending.current!, { scroll: false }), COVER_MS);
+      later(reveal, COVER_MS + FAILSAFE_MS);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   // Neue Seite ist da: nach oben springen, Vorhang wegziehen
@@ -57,21 +61,13 @@ export default function PageTransition() {
     const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo(0, 0);
-    later(() => {
-      setPhase("reveal");
-      later(() => {
-        setPhase("idle");
-        pending.current = null;
-      }, REVEAL_MS);
-    }, SETTLE_MS);
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
     <div className="pt" data-phase={phase} aria-hidden="true">
-      <div>
-        <p className="pt-name">Ayleen <em>Podgorny</em></p>
-        <span className="pt-sub">Zürich</span>
-      </div>
+      <img className="pt-mark" src={BRAND.monogrammWeiss} alt="" width="45" height="48" />
     </div>
   );
 }

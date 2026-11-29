@@ -38,3 +38,16 @@ content visible without JS). Ayleen is a minor: tasteful, no private photos.
    app/sections.css imported from those pages/components (do not edit globals.css except via the hero agent).
 4. Merge & QA: merge redesign-hero + redesign-pages into redesign, build, Playwright desktop 1440 + mobile 390 screenshots of every page, fix.
 5. Draft preview deploy on Netlify site "ayleen-podgrorny" (id e042a30f-7fed-4b0a-bac4-efa765756e47) WITHOUT --prod.
+
+## Motion API (hero agent, branch redesign-hero)
+Unchanged and still supported (components/fx/Motion.tsx): `.mix`/`.serif-title` line reveal, `.page-hero`, `.photo/.journey-img/.tab-media/.contact-media`
+clip reveal, `data-speed`, `data-hscroll`, `data-count`/`.fact strong`/`.bar-val`, `data-words`, `data-sign`, `data-draw`, `.journey`, `.chips`, `.sedcard`, `.week`,
+`.marquee-track`, `data-own` (opt out). Durations/eases were softened (no back-out bounces, no random rotation on chips, smaller zooms).
+New CSS utilities (components/fx/RevealObserver.tsx + globals.css "Reveal-Utilities"), no GSAP needed:
+- `.reveal` – fade + rise (as before; `<R>` uses it). `style="--d:.2s"` adds a delay.
+- `.reveal-img` – put on the image wrapper (needs `overflow:hidden`): frame opens from the bottom via clip-path, the img zooms 1.12 → 1.
+  Motion.tsx skips elements that have `.reveal-img`, so `.photo.reveal-img` is safe (CSS wins).
+- `data-stagger` – direct children appear one after another (80 ms apart).
+All hidden only with `.js` + `prefers-reduced-motion: no-preference`; a 4 s failsafe in layout.tsx removes `.js` if the app never hydrates.
+Page transitions: 260 ms cover + 300 ms reveal (wine curtain with AP monogram), no curtain on first load. `enterDelay()` now 0.1 s (first load) / 0.25 s (after navigation).
+Header: `.site-header.is-over` (transparent on home hero), mobile menu stays mounted (`data-open`, `inert`), focus trap + Escape.

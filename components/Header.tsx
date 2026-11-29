@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [atTop, setAtTop] = useState(true);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
-  // Ganz oben auf der Startseite liegt der Header transparent über dem Hero
+
+  // Ganz oben auf der Startseite liegt der Header transparent auf dem weinroten Hero-Rand
   useEffect(() => {
     const onScroll = () => setAtTop(window.scrollY < 40);
     onScroll();
@@ -19,35 +22,57 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
   const over = pathname === "/" && atTop && !open;
+
+  // Mobile-Menü: Scroll sperren, Escape schliesst, Fokus bleibt im Menü (Toggle + Links)
   useEffect(() => {
     document.body.classList.toggle("nav-open", open);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const lenis = (window as Window & { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    if (open) lenis?.stop(); else lenis?.start();
+    if (!open) return;
+    const items = () => [toggle.current, ...Array.from(menu.current?.querySelectorAll<HTMLElement>("a") ?? [])].filter(Boolean) as HTMLElement[];
+    const first = menu.current?.querySelector<HTMLElement>("a");
+    const t = window.setTimeout(() => first?.focus({ preventScroll: true }), 60);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); return; }
+      if (e.key !== "Tab") return;
+      const list = items();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (!e.shiftKey && i === list.length - 1) { e.preventDefault(); list[0].focus(); }
+    };
     window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("keydown", onKey); document.body.classList.remove("nav-open"); };
+    return () => { window.clearTimeout(t); window.removeEventListener("keydown", onKey); document.body.classList.remove("nav-open"); lenis?.start(); };
   }, [open]);
 
   const active = (href: string) => (pathname === href || pathname + "/" === href ? "page" : undefined);
 
   return (
     <>
-      <header className={`site-header${over ? " is-over" : ""}`}>
+      <header className={`site-header${over ? " is-over" : ""}${open ? " is-open" : ""}`}>
         <div className="container">
-          <Link href="/" className="wordmark">Ayleen Podgorny</Link>
+          <Link href="/" className="wordmark" aria-label="Ayleen Podgorny – Startseite">Ayleen Podgorny</Link>
           <nav className="nav" aria-label="Hauptnavigation">
             <ul>{NAV.map((n) => <li key={n.href}><Link href={n.href} aria-current={active(n.href)}>{n.label}</Link></li>)}</ul>
           </nav>
           <Link href="/kontakt/" className="btn header-cta">Kontakt</Link>
-          <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menü schliessen" : "Menü öffnen"} onClick={() => setOpen((v) => !v)}>
-            <span /><span /><span />
+          <button ref={toggle} type="button" className="nav-toggle" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menü schliessen" : "Menü öffnen"} onClick={() => setOpen((v) => !v)}>
+            <span /><span />
           </button>
         </div>
       </header>
-      {open && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile Navigation">
-          <ul>{NAV.map((n) => <li key={n.href}><Link href={n.href} aria-current={active(n.href)}>{n.label}</Link></li>)}</ul>
-          <Link href="/kontakt/" className="btn">Kontakt</Link>
-        </nav>
-      )}
+      <nav ref={menu} id="mobile-nav" className="mobile-nav" data-open={open} aria-label="Mobile Navigation" inert={!open}>
+        <ul>
+          {NAV.map((n, i) => (
+            <li key={n.href} style={{ "--i": i } as React.CSSProperties}>
+              <Link href={n.href} aria-current={active(n.href)} onClick={() => setOpen(false)}>{n.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mobile-nav-foot" style={{ "--i": NAV.length } as React.CSSProperties}>
+          <Link href="/kontakt/" className="btn" onClick={() => setOpen(false)}>Kontakt</Link>
+          <span className="kicker">Zürich, Schweiz</span>
+        </div>
+      </nav>
     </>
   );
 }

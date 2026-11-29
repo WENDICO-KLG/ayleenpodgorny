@@ -18,11 +18,10 @@ if (typeof window !== "undefined") {
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 export const DESKTOP = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
 
-// Verzögerung, bis der Seitenvorhang die Seite freigibt
-// (erstes Laden: Vorhang hebt sich nach ~0.9 s; Seitenwechsel: ~0.25 s nach dem Routenwechsel)
+// Verzögerung für Einstiegs-Animationen: erstes Laden sofort (kein Vorhang),
+// nach einem Seitenwechsel kurz warten, bis der Vorhang (~0.3 s) die Seite freigibt.
 export function enterDelay() {
-  const t = performance.now() / 1000;
-  return t < 3 ? Math.max(0.2, 1.25 - t) : 0.45;
+  return performance.now() < 2500 ? 0.1 : 0.25;
 }
 
 export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin };
