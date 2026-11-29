@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: "Wendico",
-  keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Swisscom Lehre", "Head of Social Media", "Wendico", "Model Zürich", "Synchronized Skating", "Team Starlight Switzerland", "Eiskunstlauf Schweiz", "Mediamatik Lehre", "Portfolio", "SRF Kids Reporterin"],
+  keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Head of Social Media", "Wendico", "Model Zürich", "Synchronized Skating", "Team Starlight Switzerland", "Eiskunstlauf Schweiz", "Mediamatik Lehre", "Portfolio", "SRF Kids Reporterin"],
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.png", apple: "/apple-icon.png" },
   openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("studio-quer", 1080), width: 1080, height: 720, alt: "Ayleen Podgorny" }] },
@@ -61,7 +61,6 @@ const jsonLd = {
       address: { "@type": "PostalAddress", addressLocality: "Zürich", addressRegion: "ZH", addressCountry: "CH" },
       homeLocation: { "@type": "Place", name: "Zürich, Schweiz", geo: { "@type": "GeoCoordinates", latitude: 47.3769, longitude: 8.5417 } },
       worksFor: [
-        { "@type": "Organization", name: "Swisscom", url: "https://www.swisscom.ch" },
         { "@type": "Organization", name: "Wendico", url: WENDICO },
       ],
       memberOf: { "@type": "SportsTeam", name: "Team Starlight Switzerland", sport: "Synchronized Skating" },

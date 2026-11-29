@@ -4,7 +4,7 @@ import images from "./images.json";
 export const SITE_NAME = "Ayleen Podgorny";
 export const SITE_URL = "https://ayleenpodgorny.ch"; // vor dem Livegang anpassen
 export const SITE_DESCRIPTION =
-  "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung bei Swisscom, Head of Social Media bei Wendico, Synchronized Skaterin im Team Starlight Switzerland und Model.";
+  "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung, Head of Social Media bei Wendico, Synchronized Skaterin im Team Starlight Switzerland und Model.";
 
 // Optional: persönliche E-Mail. Leer = Kontaktseite zeigt nur LinkedIn und Wendico.
 export const CONTACT_EMAIL = "";

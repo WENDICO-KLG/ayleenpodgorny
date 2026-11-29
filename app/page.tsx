@@ -19,7 +19,7 @@ const ROLES: Role[] = [
   { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Eiskunstlauf.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
   { href: "/eiskunstlauf/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader, 4–5 Trainings pro Woche.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
   { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
-  { href: "/lehre/", title: "Lehre", org: "Swisscom · seit 2026", text: "Lehre als Mediamatikerin: Gestaltung, Kommunikation und Technik.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
+  { href: "/lehre/", title: "Lehre", org: "1. Lehrjahr · Abschluss 2030", text: "Lehre als Mediamatikerin EFZ, Abschluss voraussichtlich 2030.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
 ];
 
 // Editorial-Reihe: vier Studio-Bilder, versetzt, mit leichter Parallaxe
@@ -56,7 +56,7 @@ export default function HomePage() {
               <div className="intro-text">
                 <R><p className="mono-caps">Mit drei stand ich zum ersten Mal auf dem Eis. Mit zwölf vor der Kamera.</p></R>
                 <R delay={0.1}>
-                  <p>Heute lerne ich Mediamatik bei Swisscom und verantworte Social Media bei Wendico. Daneben trainiere ich vier- bis fünfmal pro Woche im Schweizer Nachwuchskader.</p>
+                  <p>Heute bin ich im 1. Lehrjahr als Mediamatikerin und verantworte Social Media bei Wendico. Daneben trainiere ich vier- bis fünfmal pro Woche im Schweizer Nachwuchskader.</p>
                   <p style={{ marginTop: "1.5rem" }}><Link href="/lehre/" className="btn">Zur Lehre</Link></p>
                 </R>
               </div>
@@ -99,7 +99,7 @@ export default function HomePage() {
             <Facts items={[
               { value: "3", label: "Jahre alt beim ersten Mal auf dem Eis" },
               { value: "12", label: "Jahre alt bei Filmkids" },
-              { value: "2026", label: "Start der Lehre bei Swisscom" },
+              { value: "2026", label: "Start der Lehre als Mediamatikerin" },
               { value: "4–5", label: "Trainings pro Woche" },
             ]} />
           </div>

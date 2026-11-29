@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <img src={BRAND.monogrammWeiss} alt="" width="45" height="48" loading="lazy" />
-            <p>Mediamatik bei Swisscom. Social Media bei Wendico. Synchronized Skating im Team Starlight Switzerland. Model. Zürich.</p>
+            <p>Mediamatik-Lehre. Social Media bei Wendico. Synchronized Skating im Team Starlight Switzerland. Model. Zürich.</p>
             <Link href={CONTACT_HREF} className="btn btn--light">Kontakt</Link>
           </div>
           <div>
