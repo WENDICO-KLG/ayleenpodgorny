@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NAV } from "@/lib/site";
+import { HEADER_NAV as NAV } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();

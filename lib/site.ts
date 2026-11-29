@@ -20,6 +20,13 @@ export const NAV = [
   { href: "/portfolio/", label: "Portfolio" },
 ] as const;
 
+// Hauptnavigation im Header – identisch mit Produktion (main): Start (Wortmarke) · Model · Eiskunstlauf · Portfolio · Kontakt (Button)
+export const HEADER_NAV = [
+  { href: "/model/", label: "Model" },
+  { href: "/leistungssport/", label: "Eiskunstlauf" },
+  { href: "/portfolio/", label: "Portfolio" },
+] as const;
+
 export const NAV_ARCHIVE = [
   { href: "/srf-kids/", label: "SRF Kids (2023–2024)" },
   { href: "/filmkids/", label: "Filmkids" },
