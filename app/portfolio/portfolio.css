@@ -1,0 +1,13 @@
+/* Portfolio: nur seitenspezifische Ergänzungen (Grundstil aus sections.css) */
+
+/* Sprungmarken nicht unter dem fixen Header verstecken */
+.sp--portfolio .pf-anchor { scroll-margin-top: calc(var(--header-h, 4.5rem) + 1rem); }
+
+.sp--portfolio .pf-jump { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.sp--portfolio .pf-jump a.chip { text-decoration: none; color: var(--bordeaux); transition: background .3s, color .3s; }
+.sp--portfolio .pf-jump a.chip:hover { background: var(--bordeaux); color: var(--cream); }
+.sp--portfolio .pf-jump a.chip:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
+
+.sp--portfolio .pf-photo { aspect-ratio: 4 / 3; overflow: hidden; }
+.sp--portfolio .pf-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sp--portfolio .sp-head-text a { color: var(--bordeaux); }
