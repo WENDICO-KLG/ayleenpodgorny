@@ -8,3 +8,6 @@ next-env.d.ts
 .DS_Store
 .tmp-upload/
 qa/
+
+# Local Netlify folder
+.netlify
