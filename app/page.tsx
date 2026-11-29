@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Arrows";
-import { CtaBand } from "@/components/Blocks";
+import { CtaBand, Facts } from "@/components/Blocks";
 import Img from "@/components/Img";
 import Marquee from "@/components/Marquee";
 import { Mix, R, Serif } from "@/components/Type";
 import HeroHome from "@/components/fx/HeroHome";
-import HoverList, { type Offer } from "@/components/fx/HoverList";
 import RoleDeck, { type Role } from "@/components/fx/RoleDeck";
 import ZoomLines from "@/components/fx/ZoomLines";
 import { JsonLd, pageJsonLd } from "@/lib/seo";
@@ -15,18 +14,12 @@ import { IMG, SITE_DESCRIPTION, type ImgName } from "@/lib/site";
 const W = images as Record<string, { widths: number[] }>;
 const set = (n: string) => W[n].widths.map((w) => `/img/${n}-${w}.webp ${w}w`).join(", ");
 
+// Teaser der Unterseiten (Kartendeck). Kontakt folgt am Ende als eigenes Band.
 const ROLES: Role[] = [
-  { href: "/ueber-mich/", title: "Mediamatik", org: "Swisscom · seit 2026", text: "Lehre als Mediamatikerin: Gestaltung, Kommunikation und Technik.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
-  { href: "/social-media/", title: "Social Media", org: "Wendico", text: "Head of Social Media: Ideen, Content und Community.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
-  { href: "/leistungssport/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
-  { href: "/model/", title: "Model", org: "Zürich", text: "Editorial, Kampagne und Content.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
-];
-
-const OFFERS: Offer[] = [
-  { title: "Content *Creation*", meta: "Foto · Video · Reels", img: IMG.berge, alt: "" },
-  { title: "Social *Media*", meta: "Konzept · Redaktionsplan · Community", img: IMG.workshop, alt: "" },
-  { title: "Model *Shootings*", meta: "Editorial · Kampagne · Beauty", img: IMG.studioRoteLippen, alt: "" },
-  { title: "Workshops & *Auftritte*", meta: "Präsentation · Moderation", img: IMG.praesentation, alt: "" },
+  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Leistungssport.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
+  { href: "/eiskunstlauf/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader, 4–5 Trainings pro Woche.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
+  { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
+  { href: "/lehre/", title: "Lehre", org: "Swisscom · seit 2026", text: "Lehre als Mediamatikerin: Gestaltung, Kommunikation und Technik.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
 ];
 
 // Editorial-Reihe: vier Studio-Bilder, versetzt, mit leichter Parallaxe
@@ -64,7 +57,7 @@ export default function HomePage() {
                 <R><p className="mono-caps">Mit drei stand ich zum ersten Mal auf dem Eis. Mit zwölf vor der Kamera.</p></R>
                 <R delay={0.1}>
                   <p>Heute lerne ich Mediamatik bei Swisscom und verantworte Social Media bei Wendico. Daneben trainiere ich vier- bis fünfmal pro Woche im Schweizer Nachwuchskader.</p>
-                  <p style={{ marginTop: "1.5rem" }}><Link href="/ueber-mich/" className="btn">Mehr über mich</Link></p>
+                  <p style={{ marginTop: "1.5rem" }}><Link href="/lehre/" className="btn">Zur Lehre</Link></p>
                 </R>
               </div>
             </div>
@@ -99,18 +92,21 @@ export default function HomePage() {
       {/* Bild öffnet sich, Zeilen fahren herein */}
       <ZoomLines img={IMG.eisFormation} kicker="Vier Rollen, eine Haltung" lines={["Mediamatik.", "Social Media.", "Eiskunstlauf.", "Model."]} />
 
-      {/* Angebote (Midnight à la carte) mit Bild am Cursor */}
-      <section className="section bg-ivory">
-        <div className="container">
-          <div className="head center">
-            <R><span className="kicker">Zusammenarbeit</span></R>
-            <Mix text="Wofür du mich *anfragen* kannst" />
+      {/* Kurz in Zahlen (aus dem früheren Kurzprofil) */}
+      <div className="sp sp--home">
+        <section className="section--tight dark dark--wine numbers" aria-label="In Zahlen">
+          <div className="container">
+            <Facts items={[
+              { value: "3", label: "Jahre alt beim ersten Mal auf dem Eis" },
+              { value: "12", label: "Jahre alt bei Filmkids" },
+              { value: "2026", label: "Start der Lehre bei Swisscom" },
+              { value: "4–5", label: "Trainings pro Woche" },
+            ]} />
           </div>
-          <HoverList items={OFFERS} />
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <CtaBand />
+      <CtaBand text="Für Shootings, Social Media, Workshops und Kooperationen." />
     </>
   );
 }

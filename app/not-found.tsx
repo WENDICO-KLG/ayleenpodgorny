@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Page } from "@/components/Blocks";
 import { Serif } from "@/components/Type";
+import { NAV } from "@/lib/site";
 
 export default function NotFound() {
   return (
@@ -12,7 +13,7 @@ export default function NotFound() {
           <p>Diese Seite gibt es nicht (mehr). Vielleicht hilft einer dieser Wege weiter.</p>
           <div className="sp-404-links">
             <Link href="/" className="btn">Zur Startseite</Link>
-            <Link href="/kontakt/" className="btn btn--ghost">Kontakt</Link>
+            {NAV.map((n) => <Link key={n.href} href={n.href} className="btn btn--ghost">{n.label}</Link>)}
           </div>
         </div>
       </section>
