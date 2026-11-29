@@ -6,6 +6,7 @@ import { IconExternal, IconPlay } from "@/components/Icons";
 import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import StoryPhone from "@/components/fx/StoryPhone";
+import WordRoll from "@/components/fx/WordRoll";
 import "@/components/fx/cards.css";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL, WENDICO, type ImgName } from "@/lib/site";
@@ -69,6 +70,9 @@ export default function PortfolioPage() {
           </nav>
         </div>
       </section>
+
+      {/* Schaustück: Wort-Walze der Arbeitsfelder */}
+      <WordRoll kicker="Gestaltung, Content und Mikrofon" words={["Workshop", "Print", "Branding", "Events", "Social Media", "Podcasts"]} />
 
       {/* 1 · Projekte aus der Lehre: gestapelte Tabs (Midnight) */}
       <section id="swisscom" className="section bg-cream pf-anchor">

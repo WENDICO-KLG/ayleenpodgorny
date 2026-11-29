@@ -1,0 +1,102 @@
+/* =====================================================================
+   Schaustücke (2026-11-29): zusätzliche, ruhige Effekt-Sektionen.
+   .sig Unterschrift zeichnet sich (Home)     .kt  Kontur-Laufband (Home)
+   .spot Lichtkegel über Foto (Model)         .kb  Ken-Burns-Foto (Eiskunstlauf)
+   .wr  Wort-Walze (Portfolio)                .tm  Foto im Wort (Lehre)
+   .mb  Magnetischer Stempel (Kontakt)
+   Alles nur transform/opacity; Endzustand ohne JS bzw. bei reduzierter Bewegung.
+   ===================================================================== */
+
+/* ---------- .sig · Unterschrift ---------- */
+.sig { background: var(--wine); color: var(--cream); padding-block: clamp(5rem, 14vw, 11rem); text-align: center; overflow: hidden; }
+.sig-svg { display: block; width: min(100%, 62rem); height: auto; margin-inline: auto; overflow: visible; }
+.sig-l { fill: var(--cream); stroke: var(--blush); stroke-width: 1.1; stroke-opacity: 0; vector-effect: non-scaling-stroke; }
+.sig-swash { fill: none; stroke: var(--blush); stroke-width: 1.4; stroke-linecap: round; opacity: .55; vector-effect: non-scaling-stroke; }
+.sig-cap { margin-top: clamp(1.5rem, 4vw, 2.75rem); }
+.sig .sig-cap { color: rgba(243, 235, 225, .7); }
+
+/* ---------- .kt · Kontur-Laufband ---------- */
+.kt { overflow: hidden; padding-block: clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(.25rem, 1vw, .75rem); }
+.kt-row { display: flex; width: max-content; white-space: nowrap; font-family: var(--f-serif); text-transform: uppercase; line-height: 1; letter-spacing: -.02em; font-size: clamp(3.6rem, 13vw, 11rem); will-change: transform; }
+.kt-row--b { transform: translateX(-22%); }
+.kt-row span { display: inline-flex; align-items: center; }
+.kt-row i { font-style: normal; font-size: .28em; color: var(--bordeaux); margin-inline: .5em; opacity: .7; -webkit-text-stroke: 0; }
+.kt-line { color: transparent; -webkit-text-stroke: 1px rgba(107, 20, 36, .6); }
+.kt-fill { color: var(--bordeaux); font-style: italic; text-transform: none; }
+@supports not (-webkit-text-stroke: 1px black) { .kt-line { color: rgba(107, 20, 36, .3); } }
+
+/* ---------- .spot · Lichtkegel ---------- */
+.spot { background: var(--night); padding-block: clamp(4.5rem, 10vw, 8rem); overflow: hidden; }
+.spot-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+@media (min-width: 900px) { .spot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); } }
+.spot-line { font-family: var(--f-serif); font-size: clamp(2.2rem, 5.4vw, 4.6rem); line-height: .98; color: var(--cream); margin-top: 1rem; text-wrap: balance; }
+.spot-frame { position: relative; margin: 0; aspect-ratio: 2 / 3; border-radius: 1.25rem; overflow: hidden; background: var(--wine); isolation: isolate; }
+@media (max-width: 899px) { .spot-frame { aspect-ratio: 4 / 5; } }
+.spot-base, .spot-base img, .spot-inner img { width: 100%; height: 100%; }
+.spot-base img, .spot-inner img { object-fit: cover; }
+.spot-lens { display: none; }
+.gs .spot-base img { filter: grayscale(1) brightness(.42) contrast(1.05); }
+.gs .spot-lens {
+  display: block; position: absolute; left: 0; top: 0; z-index: 1; width: clamp(9rem, 44%, 15rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  will-change: transform; box-shadow: 0 0 0 1px rgba(243, 235, 225, .35), 0 1.5rem 4rem rgba(0, 0, 0, .45); pointer-events: none;
+}
+.gs .spot-inner { position: absolute; left: 0; top: 0; will-change: transform; }
+.gs .spot-frame { cursor: none; }
+@media (hover: none) { .gs .spot-frame { cursor: auto; } }
+
+/* ---------- .kb · Ken-Burns-Foto ---------- */
+.kb { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; background: var(--night); }
+.kb-media { position: absolute; inset: 0; }
+.kb-media img { position: absolute; inset: -9% 0; width: 100%; height: 118%; object-fit: cover; }
+.kb-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 11, 12, .15) 30%, rgba(20, 11, 12, .82)); }
+.gs .kb-media { animation: kb-zoom 22s var(--ease-io) infinite alternate; will-change: transform; }
+@keyframes kb-zoom { from { transform: scale(1.02); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
+.kb-text { position: relative; z-index: 1; padding-block: clamp(3rem, 8vw, 6rem); }
+.kb-line { font-family: var(--f-serif); color: var(--cream); font-size: clamp(2.6rem, 8vw, 7rem); line-height: .92; letter-spacing: -.02em; text-transform: uppercase; margin-top: .75rem; }
+.kb-line em { text-transform: none; font-style: italic; color: var(--blush); }
+
+/* ---------- .wr · Wort-Walze ---------- */
+.wr { position: relative; }
+.wr-sticky { padding-block: clamp(4rem, 10vw, 7rem); }
+.gs .wr { height: 260svh; }
+.gs .wr-sticky { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding-block: 0; overflow: hidden; }
+.wr-grid { display: grid; gap: 1.5rem 3rem; align-items: center; }
+@media (min-width: 900px) { .wr-grid { grid-template-columns: 14rem minmax(0, 1fr); } }
+.wr-count { font-family: var(--f-serif); font-size: clamp(2rem, 3vw, 2.6rem); color: var(--stone); margin-top: .75rem; line-height: 1; }
+.wr-num { color: var(--bordeaux); }
+.wr-bar { display: block; width: 8rem; height: 1px; background: var(--line); margin-top: 1rem; }
+.wr-bar i { display: block; height: 100%; background: var(--bordeaux); transform-origin: 0 50%; }
+.wr-count, .wr-bar { display: none; }
+.gs .wr-count, .gs .wr-bar { display: block; }
+.wr-item { font-family: var(--f-serif); font-style: italic; color: var(--bordeaux); line-height: 1.12; font-size: clamp(3.4rem, 15vw, 9.5rem); letter-spacing: -.02em; }
+.gs .wr-window {
+  --lh: calc(clamp(3.4rem, 15vw, 9.5rem) * 1.12);
+  height: calc(var(--lh) * 3); overflow: hidden; perspective: 900px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(180deg, transparent, #000 32%, #000 68%, transparent);
+}
+.gs .wr-list { padding-top: var(--lh); will-change: transform; }
+.gs .wr-item { height: var(--lh); white-space: nowrap; transform-origin: 50% 50% -.5em; }
+
+/* ---------- .tm · Foto im Wort (weinrot getönt) ---------- */
+.tm { padding-block: clamp(4.5rem, 10vw, 8rem); overflow: hidden; }
+.tm-stage { position: relative; display: grid; place-items: center; margin-block: clamp(1rem, 3vw, 2rem); }
+.tm-word { grid-area: 1 / 1; font-family: var(--f-serif); text-transform: uppercase; line-height: .9; letter-spacing: -.035em; font-size: clamp(3.4rem, 17.5vw, 16.5rem); white-space: nowrap; }
+.tm-word { color: var(--bordeaux); will-change: transform; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .tm-word {
+    color: transparent; background: linear-gradient(160deg, rgba(122, 28, 43, .5), rgba(61, 12, 21, .78)), var(--tm-img) 62% 40% / cover no-repeat, var(--bordeaux);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .js .tm:not(.is-near) .tm-word { background-image: none; }
+}
+.tm-items { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; font-family: var(--f-ui); font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--stone); }
+.tm .kicker { text-align: center; }
+
+/* ---------- .mb · Magnetischer Stempel ---------- */
+.mb { padding-block: clamp(4.5rem, 12vw, 9rem); overflow: hidden; }
+.mb-inner { display: grid; place-items: center; gap: 1.75rem; }
+.mb-badge { position: relative; display: grid; place-items: center; width: clamp(11rem, 34vw, 16rem); aspect-ratio: 1; border-radius: 50%; background: var(--bordeaux); color: var(--cream); text-decoration: none; will-change: transform; box-shadow: 0 1.5rem 3rem -1rem rgba(61, 12, 21, .45); }
+.mb-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mb-ring text { font-family: var(--f-ui); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; fill: currentColor; }
+.mb-mono { width: 34%; height: auto; }
+.mb-badge:focus-visible { outline-color: var(--bordeaux); outline-offset: 6px; border-radius: 50%; }

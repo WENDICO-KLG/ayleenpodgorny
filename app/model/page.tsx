@@ -6,6 +6,7 @@ import { Mix, R } from "@/components/Type";
 import ModelGallery from "@/components/fx/ModelGallery";
 import PhotoAccordion, { type Stage } from "@/components/fx/PhotoAccordion";
 import SplitReveal from "@/components/fx/SplitReveal";
+import Spotlight from "@/components/fx/Spotlight";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, type ImgName } from "@/lib/site";
 
@@ -74,6 +75,9 @@ export default function ModelPage() {
 
       {/* Zwei Stärken, ein Bild */}
       <SplitReveal left="Ausdruck" right="Haltung" img={IMG.studioQuer} alt="Studio-Portrait im Querformat: Ayleen blickt zur Seite" caption="Ausdruck aus der Filmausbildung, Haltung vom Eis" />
+
+      {/* Schaustück: Lichtkegel über einem Studio-Foto */}
+      <Spotlight img={IMG.studioSeitlich} alt="Studio-Portrait: Ayleen im weissen Shirt lacht zur Seite" kicker="Model aus Zürich" line="Editorial, Kampagne, Beauty und Content." />
 
       {/* Galerie: Parallax-Spalten, Klick öffnet gross */}
       <section className="section bg-cream">

@@ -1,5 +1,6 @@
 import { CtaBand, Head, Page, PageHero } from "@/components/Blocks";
 import IndexRows from "@/components/fx/IndexRows";
+import TextMask from "@/components/fx/TextMask";
 import { Mix, R } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL } from "@/lib/site";
@@ -38,6 +39,9 @@ export default function LehrePage() {
           </R>
         </div>
       </section>
+
+      {/* Schaustück: Foto scheint durch das Wort */}
+      <TextMask word="Mediamatik" img={IMG.praesentation} kicker="Lehrbeginn 2026 · Abschluss voraussichtlich 2030" items={FIELDS.map((f) => f.title)} />
 
       {/* Der Beruf */}
       <section className="section bg-cream">

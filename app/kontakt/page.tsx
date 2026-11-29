@@ -2,6 +2,7 @@ import { ArrowRight } from "@/components/Arrows";
 import { Page } from "@/components/Blocks";
 import Img from "@/components/Img";
 import { Serif } from "@/components/Type";
+import MagneticBadge from "@/components/fx/MagneticBadge";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { CONTACT_EMAIL, IMG, LINKEDIN, WENDICO_KONTAKT } from "@/lib/site";
 
@@ -42,6 +43,9 @@ export default function KontaktPage() {
         </div>
         <figure className="contact-media"><Img name={IMG.nachtFarbig} alt="Ayleen abends unter einer Strassenlaterne, in warmem Licht" priority sizes="(max-width: 899px) calc(100vw - 2rem), 42vw" /></figure>
       </section>
+
+      {/* Schaustück: magnetischer Stempel mit Schriftring */}
+      <MagneticBadge ring="Ayleen Podgorny · Zürich · Model · Eiskunstlauf" href={LINKEDIN} label="Ayleen Podgorny auf LinkedIn (öffnet in neuem Tab)" caption="Zürich, Schweiz" />
     </Page>
   );
 }

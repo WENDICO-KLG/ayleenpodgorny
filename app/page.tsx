@@ -7,6 +7,8 @@ import { Mix, R, Serif } from "@/components/Type";
 import HeroHome from "@/components/fx/HeroHome";
 import RoleDeck, { type Role } from "@/components/fx/RoleDeck";
 import ZoomLines from "@/components/fx/ZoomLines";
+import KeywordTicker from "@/components/fx/KeywordTicker";
+import SignatureDraw from "@/components/fx/SignatureDraw";
 import { JsonLd, pageJsonLd } from "@/lib/seo";
 import images from "@/lib/images.json";
 import { IMG, SITE_DESCRIPTION, type ImgName } from "@/lib/site";
@@ -92,6 +94,9 @@ export default function HomePage() {
       {/* Bild öffnet sich, Zeilen fahren herein */}
       <ZoomLines img={IMG.eisFormation} kicker="Vier Rollen, eine Haltung" lines={["Mediamatik.", "Social Media.", "Eiskunstlauf.", "Model."]} />
 
+      {/* Schaustück: Kontur-Laufband der vier Bereiche */}
+      <KeywordTicker words={["Model", "Eiskunstlauf", "Portfolio", "Lehre"]} />
+
       {/* Kurz in Zahlen (aus dem früheren Kurzprofil) */}
       <div className="sp sp--home">
         <section className="section--tight dark dark--wine numbers" aria-label="In Zahlen">
@@ -105,6 +110,9 @@ export default function HomePage() {
           </div>
         </section>
       </div>
+
+      {/* Schaustück: Unterschrift zeichnet sich */}
+      <SignatureDraw caption="Mediamatik, Social Media, Eis und Kamera" />
 
       <CtaBand text="Für Shootings, Social Media, Workshops und Kooperationen." />
     </>

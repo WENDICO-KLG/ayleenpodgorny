@@ -4,6 +4,7 @@ import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import FormationMorph from "@/components/fx/FormationMorph";
 import HorizontalGallery from "@/components/fx/HorizontalGallery";
+import KenBurns from "@/components/fx/KenBurns";
 import Scoreboard, { type TeamResults } from "@/components/fx/Scoreboard";
 import ValueWords, { type Value } from "@/components/fx/ValueWords";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
@@ -86,6 +87,9 @@ export default function EiskunstlaufPage() {
 
       {/* Formationen als Scroll-Grafik */}
       <FormationMorph />
+
+      {/* Schaustück: randloses Foto mit langsamem Zoom */}
+      <KenBurns img={IMG.eisBewegung} alt="Synchronized Skaterinnen gleiten in Formation über das Eis" kicker="Team Starlight Switzerland" line="Synchronized *Skating*" />
 
       {/* Zeitstrahl (früher teilweise auf «Über mich») */}
       <section className="section bg-ivory">
