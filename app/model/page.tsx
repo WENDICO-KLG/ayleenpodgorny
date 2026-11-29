@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Arrows";
-import { CtaBand, Head, Page, PageHero } from "@/components/Blocks";
-import { IconCamera, IconFilm, IconMic, IconStage } from "@/components/Icons";
+import { CtaBand, Head, NextPages, Page, PageHero } from "@/components/Blocks";
 import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import ModelGallery from "@/components/fx/ModelGallery";
+import PhotoAccordion, { type Stage } from "@/components/fx/PhotoAccordion";
 import SplitReveal from "@/components/fx/SplitReveal";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, type ImgName } from "@/lib/site";
@@ -25,11 +25,11 @@ const GALLERY: { img: ImgName; alt: string; caption: string }[] = [
 ];
 
 // Filmkids (früher eigene Seite, leitet jetzt hierher um): Schauspiel- und Filmausbildung mit 12
-const FLOW = [
-  { href: null, kicker: "Mit 12", title: "Filmkids", text: "Schauspiel- und Filmausbildung.", Icon: IconFilm },
-  { href: "/portfolio/#srf-kids", kicker: "2023–2024", title: "Mikrofon", text: "SRF Kids Reporterin: Podcasts und Interviews.", Icon: IconMic },
-  { href: "/portfolio/#make-it-click", kicker: "Swisscom", title: "Bühne", text: "Workshop vor über 20 Gästen.", Icon: IconStage },
-  { href: null, kicker: "Heute", title: "Kamera", text: "Model für Editorial, Kampagne und Content.", Icon: IconCamera },
+const FLOW: Stage[] = [
+  { href: null, kicker: "Mit 12", title: "Filmkids", text: "Schauspiel- und Filmausbildung.", img: IMG.lowkeyProfil, alt: "Ayleen im Profil, Low-Key-Licht, Schwarz-Weiss" },
+  { href: "/portfolio/#srf-kids", kicker: "2023–2024", title: "Mikrofon", text: "SRF Kids Reporterin: Podcasts und Interviews.", img: IMG.srfRunde, alt: "Gesprächsrunde im SRF-Kids-Studio" },
+  { href: "/portfolio/#make-it-click", kicker: "Swisscom", title: "Bühne", text: "Workshop vor über 20 Gästen.", img: IMG.workshop, alt: "Ayleen präsentiert ihren Social-Media-Workshop vor der Leinwand" },
+  { href: null, kicker: "Heute", title: "Kamera", text: "Model für Editorial, Kampagne und Content.", img: IMG.studioHockerBlick, alt: "Ayleen sitzt im Studio auf einem Hocker und blickt in die Kamera" },
 ];
 
 const FRAMES: { img: ImgName; alt: string; label: string }[] = [
@@ -87,16 +87,7 @@ export default function ModelPage() {
       <section className="panel section">
         <div className="container">
           <Head kicker="Hintergrund · Filmkids" title="Gelernt, vor der Kamera *präsent* zu sein" text="Fotografieren, Filmen und Präsentieren begeistern mich seit der Kindheit. Mit zwölf Jahren habe ich bei Filmkids eine Schauspiel- und Filmausbildung gemacht. Daraus sind drei Wege entstanden: Mikrofon, Bühne und Kamera." />
-          <ol className="flow">
-            {FLOW.map(({ href, kicker, title, text, Icon }, i) => {
-              const inner = (<><Icon className="icon" /><span className="kicker">{kicker}</span><h3>{title}</h3><p>{text}</p>{href && <span className="flow-more" aria-hidden="true">Mehr <ArrowRight /></span>}</>);
-              return (
-                <R as="li" key={title} delay={i * 0.08}>
-                  {href ? <Link href={href} className="flow-node">{inner}</Link> : <div className="flow-node">{inner}</div>}
-                </R>
-              );
-            })}
-          </ol>
+          <PhotoAccordion items={FLOW} />
         </div>
       </section>
 
@@ -113,23 +104,7 @@ export default function ModelPage() {
         </div>
       </section>
 
-      {/* Weiter */}
-      <section className="section--tight bg-ivory">
-        <div className="container">
-          <div className="sp-head"><R><span className="kicker">Weiter</span></R><h2 className="visually-hidden">Weitere Seiten</h2></div>
-          <div className="archive">
-            {NEXT.map((a, i) => (
-              <R key={a.href} delay={i * 0.08}>
-                <Link href={a.href} className="archive-card">
-                  <div><Img name={a.img} alt="" sizes="88px" /></div>
-                  <div><span className="kicker">{a.label}</span><h3>{a.title}</h3></div>
-                  <ArrowRight />
-                </Link>
-              </R>
-            ))}
-          </div>
-        </div>
-      </section>
+      <NextPages items={NEXT} />
 
       <CtaBand title="Shooting *geplant?*" text="Schreib mir mit Datum, Ort und Idee." />
     </Page>

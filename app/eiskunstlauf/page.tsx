@@ -1,11 +1,11 @@
-import Link from "next/link";
-import { ArrowRight } from "@/components/Arrows";
-import { CtaBand, Facts, Head, Page, PageHero } from "@/components/Blocks";
+import { CtaBand, Facts, Head, NextPages, Page, PageHero } from "@/components/Blocks";
 import { IceTraces } from "@/components/Graphics";
 import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import FormationMorph from "@/components/fx/FormationMorph";
 import HorizontalGallery from "@/components/fx/HorizontalGallery";
+import Scoreboard, { type TeamResults } from "@/components/fx/Scoreboard";
+import ValueWords, { type Value } from "@/components/fx/ValueWords";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL, type ImgName } from "@/lib/site";
 import "./eiskunstlauf.css";
@@ -22,16 +22,17 @@ const JOURNEY: { when: string; what: string; img?: ImgName; alt?: string }[] = [
   { when: "Heute", what: "Team Starlight Switzerland, Schweizer Nachwuchskader von Swiss Ice Skating.", img: IMG.eisTeam, alt: "Das Team Starlight Switzerland in Kostümen auf dem Eis" },
 ];
 
-const VALUES = [
-  { title: "Ehrgeiz", text: "Im Training und im Wettkampf." },
-  { title: "Disziplin", text: "Vier bis fünf Trainings pro Woche auf dem Eis." },
-  { title: "Verantwortung", text: "Im Synchronized Skating gewinnt nur das ganze Team." },
+const VALUES: Value[] = [
+  { title: "Ehrgeiz", text: "Im Training und im Wettkampf.", img: IMG.eisPokal, alt: "Hände halten einen goldenen Pokal" },
+  { title: "Disziplin", text: "Vier bis fünf Trainings pro Woche auf dem Eis.", img: IMG.eisBewegung, alt: "Synchronized Skaterinnen gleiten in Formation über das Eis" },
+  { title: "Verantwortung", text: "Im Synchronized Skating gewinnt nur das ganze Team.", img: IMG.eisTeam, alt: "Das Team Starlight Switzerland in Kostümen auf dem Eis" },
 ];
 
 // Öffentliche Teamresultate (ISU-Datensätze, siehe ayleen-podgorny-recherche.md). Keine Einzelwertungen.
-const RESULTS = [
+const RESULTS: TeamResults[] = [
   {
     team: "Team Starlight Junior",
+    short: "Junior",
     items: [
       { what: "ISU Junioren-Weltmeisterschaft 2023/24", place: "9." },
       { what: "ISU Junioren-Weltmeisterschaft 2024/25", place: "9." },
@@ -41,6 +42,7 @@ const RESULTS = [
   },
   {
     team: "Team Starlight Advanced Novice",
+    short: "Advanced Novice",
     items: [
       { what: "Santa Claus Cup, Brno 2024", place: "2." },
       { what: "French Cup, Rouen 2025", place: "2." },
@@ -105,11 +107,7 @@ export default function EiskunstlaufPage() {
       <section className="section bg-cream">
         <div className="container">
           <Head kicker="Was das Eis mich lehrt" title="Ehrgeiz, Disziplin und *Verantwortung*" />
-          <ul className="values" data-stagger>
-            {VALUES.map((v) => (
-              <li key={v.title}><h3>{v.title}</h3><p>{v.text}</p></li>
-            ))}
-          </ul>
+          <ValueWords items={VALUES} />
         </div>
       </section>
 
@@ -117,18 +115,7 @@ export default function EiskunstlaufPage() {
       <section className="section bg-ivory">
         <div className="container">
           <Head kicker="Mit dem Team" title="Internationale *Wettkämpfe*" text="Eine Auswahl der Platzierungen meiner Teams. Im Synchronized Skating gewinnt das ganze Team: Das sind Teamresultate, keine Einzelwertungen." />
-          <div className="results">
-            {RESULTS.map((r, i) => (
-              <R key={r.team} className="results-card" delay={i * 0.08}>
-                <h3>{r.team}</h3>
-                <ul className="results-list">
-                  {r.items.map((it) => (
-                    <li key={it.what}><span>{it.what}</span><strong><span className="visually-hidden">Platz </span>{it.place}</strong></li>
-                  ))}
-                </ul>
-              </R>
-            ))}
-          </div>
+          <Scoreboard teams={RESULTS} img={IMG.eisMedaillen} alt="Hände halten Goldmedaillen an rot-weissen Bändern" />
           <p className="results-note">Quelle: Resultate der International Skating Union (ISU). Verein: Eissportclub Zürich-Oerlikon (ESCZ).</p>
         </div>
       </section>
@@ -156,23 +143,7 @@ export default function EiskunstlaufPage() {
         </div>
       </section>
 
-      {/* Weiter */}
-      <section className="section--tight bg-ivory">
-        <div className="container">
-          <div className="sp-head"><R><span className="kicker">Weiter</span></R><h2 className="visually-hidden">Weitere Seiten</h2></div>
-          <div className="archive">
-            {NEXT.map((a, i) => (
-              <R key={a.href} delay={i * 0.08}>
-                <Link href={a.href} className="archive-card">
-                  <div><Img name={a.img} alt="" sizes="88px" /></div>
-                  <div><span className="kicker">{a.label}</span><h3>{a.title}</h3></div>
-                  <ArrowRight />
-                </Link>
-              </R>
-            ))}
-          </div>
-        </div>
-      </section>
+      <NextPages items={NEXT} />
 
       <CtaBand text="Für Medien, Kooperationen und Shootings." />
     </Page>

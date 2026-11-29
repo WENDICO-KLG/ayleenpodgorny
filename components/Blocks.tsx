@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "@/components/fx/cards.css";
 import { ArrowRight } from "@/components/Arrows";
 import Img from "@/components/Img";
 import Marquee from "@/components/Marquee";
@@ -70,5 +71,31 @@ export function Facts({ items }: { items: { value: string; label: string }[] }) 
         </R>
       ))}
     </dl>
+  );
+}
+
+// «Weiter»: zwei grosse, leicht gekippte Fotokarten (Parallaxe über data-speed),
+// beim Überfahren richten sie sich auf und das Foto zoomt.
+export function NextPages({ items }: { items: { href: string; label: string; title: string; img: ImgName }[] }) {
+  return (
+    <section className="section--tight bg-ivory np">
+      <div className="container">
+        <div className="sp-head"><R><span className="kicker">Weiter</span></R><h2 className="visually-hidden">Weitere Seiten</h2></div>
+        <ul className="np-grid">
+          {items.map((a, i) => (
+            <li key={a.href} className="np-item" data-speed={i % 2 ? "-0.06" : "0.04"}>
+              <Link href={a.href} className="np-card">
+                <span className="np-media"><Img name={a.img} alt="" sizes="(max-width: 699px) calc(100vw - 2.5rem), 44vw" /></span>
+                <span className="np-meta">
+                  <span className="kicker">{a.label}</span>
+                  <span className="np-title">{a.title}</span>
+                </span>
+                <span className="np-arrow" aria-hidden="true"><ArrowRight /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

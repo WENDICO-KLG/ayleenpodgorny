@@ -6,6 +6,7 @@ import { IconExternal, IconPlay } from "@/components/Icons";
 import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import StoryPhone from "@/components/fx/StoryPhone";
+import "@/components/fx/cards.css";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL, WENDICO, type ImgName } from "@/lib/site";
 import "./portfolio.css";
@@ -138,19 +139,22 @@ export default function PortfolioPage() {
             <R><Mix text="Zwei Jahre *Podcasts*, Interviews und Redaktion." /></R>
             <R><p className="sp-head-text">Als SRF Kids Reporterin habe ich Podcasts aufgenommen und hinter die Kulissen von SRF geschaut. Drei Beiträge sind auf srf.ch veröffentlicht.</p></R>
           </div>
-          <div className="episodes">
+          <ol className="tracks">
             {EPISODES.map((e, i) => (
-              <R key={e.href} delay={i * 0.08}>
-                <a className="episode" href={e.href} target="_blank" rel="noopener noreferrer">
-                  <span className="kicker">{e.kind}</span>
-                  <h3>{e.title}</h3>
-                  <p>{e.text}</p>
+              <R as="li" key={e.href} delay={i * 0.08}>
+                <a className="track" href={e.href} target="_blank" rel="noopener noreferrer">
+                  <span className="track-num" aria-hidden="true">0{i + 1}</span>
+                  <span className="track-main">
+                    <span className="kicker">{e.kind}</span>
+                    <h3>{e.title}</h3>
+                    <p>{e.text}</p>
+                  </span>
                   <Wave seed={i + 3} />
-                  <span className="episode-foot"><span className="play"><IconPlay /></span>Auf srf.ch anhören<span className="visually-hidden"> (öffnet in neuem Tab)</span></span>
+                  <span className="track-cta"><span className="play"><IconPlay /></span>Auf srf.ch anhören<span className="visually-hidden"> (öffnet in neuem Tab)</span></span>
                 </a>
               </R>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
