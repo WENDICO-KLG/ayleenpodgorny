@@ -24,11 +24,11 @@ const GALLERY: { img: ImgName; alt: string; caption: string }[] = [
   { img: IMG.berge, alt: "Ayleen fotografiert ein Bergpanorama mit dem Handy", caption: "Content" },
 ];
 
-// Filmkids (früher eigene Seite /filmkids/): Schauspiel- und Filmausbildung mit 12
+// Filmkids (früher eigene Seite, leitet jetzt hierher um): Schauspiel- und Filmausbildung mit 12
 const FLOW = [
   { href: null, kicker: "Mit 12", title: "Filmkids", text: "Schauspiel- und Filmausbildung.", Icon: IconFilm },
-  { href: "/portfolio/", kicker: "2023–2024", title: "Mikrofon", text: "SRF Kids Reporterin: Podcasts und Interviews.", Icon: IconMic },
-  { href: "/portfolio/", kicker: "Swisscom", title: "Bühne", text: "Workshop vor über 20 Gästen.", Icon: IconStage },
+  { href: "/portfolio/#srf-kids", kicker: "2023–2024", title: "Mikrofon", text: "SRF Kids Reporterin: Podcasts und Interviews.", Icon: IconMic },
+  { href: "/portfolio/#make-it-click", kicker: "Swisscom", title: "Bühne", text: "Workshop vor über 20 Gästen.", Icon: IconStage },
   { href: null, kicker: "Heute", title: "Kamera", text: "Model für Editorial, Kampagne und Content.", Icon: IconCamera },
 ];
 
