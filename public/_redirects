@@ -1,0 +1,11 @@
+# Entfernte Seiten → neues Ziel (301). Synchron halten mit next.config.ts (redirects).
+/leistungssport    /eiskunstlauf/  301!
+/leistungssport/   /eiskunstlauf/  301!
+/ueber-mich        /               301!
+/ueber-mich/       /               301!
+/social-media      /portfolio/     301!
+/social-media/     /portfolio/     301!
+/srf-kids          /portfolio/     301!
+/srf-kids/         /portfolio/     301!
+/filmkids          /model/         301!
+/filmkids/         /model/         301!

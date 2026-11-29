@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { HEADER_NAV as NAV } from "@/lib/site";
+import { CONTACT_HREF, NAV as SITE_NAV } from "@/lib/site";
+
+// Linkliste ohne Kontakt: Kontakt steht direkt danach als Button (Desktop) bzw. im Menüfuss (Mobile).
+const NAV = SITE_NAV.filter((n) => n.href !== CONTACT_HREF);
 
 export default function Header() {
   const pathname = usePathname();
@@ -54,7 +57,7 @@ export default function Header() {
           <nav className="nav" aria-label="Hauptnavigation">
             <ul>{NAV.map((n) => <li key={n.href}><Link href={n.href} aria-current={active(n.href)}>{n.label}</Link></li>)}</ul>
           </nav>
-          <Link href="/kontakt/" className="btn header-cta">Kontakt</Link>
+          <Link href={CONTACT_HREF} className="btn header-cta" aria-current={active(CONTACT_HREF)}>Kontakt</Link>
           <button ref={toggle} type="button" className="nav-toggle" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menü schliessen" : "Menü öffnen"} onClick={() => setOpen((v) => !v)}>
             <span /><span />
           </button>
@@ -69,7 +72,7 @@ export default function Header() {
           ))}
         </ul>
         <div className="mobile-nav-foot" style={{ "--i": NAV.length } as React.CSSProperties}>
-          <Link href="/kontakt/" className="btn" onClick={() => setOpen(false)}>Kontakt</Link>
+          <Link href={CONTACT_HREF} className="btn" aria-current={active(CONTACT_HREF)} onClick={() => setOpen(false)}>Kontakt</Link>
           <span className="kicker">Zürich, Schweiz</span>
         </div>
       </nav>

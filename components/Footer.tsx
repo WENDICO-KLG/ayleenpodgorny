@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, LINKEDIN, NAV, NAV_ARCHIVE, WENDICO } from "@/lib/site";
+import { BRAND, CONTACT_HREF, LINKEDIN, NAV, WENDICO } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -9,21 +9,20 @@ export default function Footer() {
           <div className="footer-brand">
             <img src={BRAND.monogrammWeiss} alt="" width="45" height="48" loading="lazy" />
             <p>Mediamatik bei Swisscom. Social Media bei Wendico. Synchronized Skating im Team Starlight Switzerland. Model. Zürich.</p>
-            <Link href="/kontakt/" className="btn btn--light">Kontakt</Link>
+            <Link href={CONTACT_HREF} className="btn btn--light">Kontakt</Link>
           </div>
           <div>
             <h2>Seiten</h2>
             <ul>
               <li><Link href="/">Start</Link></li>
               {NAV.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
-              <li><Link href="/kontakt/">Kontakt</Link></li>
             </ul>
           </div>
           <div>
             <h2>Mehr</h2>
             <ul>
               <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              {NAV_ARCHIVE.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
+              <li><a href={WENDICO} target="_blank" rel="noopener noreferrer">Wendico</a></li>
             </ul>
           </div>
         </div>

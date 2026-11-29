@@ -12,25 +12,16 @@ export const LINKEDIN = "https://www.linkedin.com/in/ayleen-podgorny-858a6b428/"
 export const WENDICO = "https://wendico.ch";
 export const WENDICO_KONTAKT = "https://wendico.ch/kontakt";
 
+// Hauptnavigation (Header, Mobile-Menü, Footer, Sitemap). Reihenfolge = Reihenfolge im Header.
+// Kontakt steht zuletzt und wird im Header als Button gezeigt (nicht doppelt in der Linkliste).
 export const NAV = [
-  { href: "/ueber-mich/", label: "Über mich" },
-  { href: "/social-media/", label: "Social Media" },
-  { href: "/leistungssport/", label: "Eiskunstlauf" },
   { href: "/model/", label: "Model" },
+  { href: "/eiskunstlauf/", label: "Eiskunstlauf" },
   { href: "/portfolio/", label: "Portfolio" },
+  { href: "/lehre/", label: "Lehre" },
+  { href: "/kontakt/", label: "Kontakt" },
 ] as const;
-
-// Hauptnavigation im Header – identisch mit Produktion (main): Start (Wortmarke) · Model · Eiskunstlauf · Portfolio · Kontakt (Button)
-export const HEADER_NAV = [
-  { href: "/model/", label: "Model" },
-  { href: "/leistungssport/", label: "Eiskunstlauf" },
-  { href: "/portfolio/", label: "Portfolio" },
-] as const;
-
-export const NAV_ARCHIVE = [
-  { href: "/srf-kids/", label: "SRF Kids (2023–2024)" },
-  { href: "/filmkids/", label: "Filmkids" },
-] as const;
+export const CONTACT_HREF = "/kontakt/";
 
 // Bilder: Basisnamen in public/img (Varianten -640/-1080/-1800.webp + .jpg, siehe tools/build-images.mjs).
 // NUR echte Fotos (Übersicht mit Quelle und Verwendung: PHOTOS.md). Keine KI-Bilder.
