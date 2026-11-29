@@ -34,6 +34,7 @@ export default function RoleDeck({ roles }: { roles: Role[] }) {
       });
       for (let i = 0; i < n - 1; i++) {
         tl.to(cards[i], { yPercent: -135, xPercent: i % 2 ? 22 : -22, rotation: i % 2 ? 14 : -14, duration: 1 }, i)
+          .to(cards[i], { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, i + 0.7) // auf kleinen Screens nicht halb am oberen Rand hängen bleiben
           .set(cards[i], { pointerEvents: "none" }, i + 1);
         cards.slice(i + 1).forEach((c, k) => {
           tl.to(c, { y: k * 16, scale: 1 - k * 0.045, rotation: k === 0 ? 0 : (k % 2 ? 3.5 : -3) * Math.min(k, 2), duration: 1 }, i);

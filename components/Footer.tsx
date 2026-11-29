@@ -12,7 +12,7 @@ export default function Footer() {
             <Link href="/kontakt/" className="btn btn--light">Kontakt</Link>
           </div>
           <div>
-            <h4>Seiten</h4>
+            <h2>Seiten</h2>
             <ul>
               <li><Link href="/">Start</Link></li>
               {NAV.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
@@ -20,7 +20,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Mehr</h4>
+            <h2>Mehr</h2>
             <ul>
               <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               {NAV_ARCHIVE.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}

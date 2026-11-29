@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./sections.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Motion from "@/components/fx/Motion";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   publisher: "Wendico",
   keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Swisscom Lehre", "Head of Social Media", "Wendico", "Model Zürich", "Synchronized Skating", "Team Starlight Switzerland", "Eiskunstlauf Schweiz", "SRF Kids Reporterin", "Filmkids"],
   alternates: { canonical: "/" },
-  icons: { icon: "/favicon.png", apple: "/favicon.png" },
+  icons: { icon: "/favicon.png", apple: "/apple-icon.png" },
   openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("studio-quer", 1080), width: 1080, height: 720, alt: "Ayleen Podgorny" }] },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [imgUrl("studio-quer", 1080)] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

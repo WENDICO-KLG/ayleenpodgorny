@@ -15,7 +15,7 @@
   --cream: #f3ebe1;
   --ivory: #faf6ef;
   --blush: #e7d6c8;
-  --stone: #7d706a;
+  --stone: #6d615b; /* AA: 5.1:1 auf cream, 5.6:1 auf ivory */
   --line: rgba(31, 20, 21, .14);
   --line-light: rgba(243, 235, 225, .22);
 
@@ -461,7 +461,7 @@ a.flow-node:hover { background: var(--blush); }
 .site-footer { background: var(--night); color: var(--cream); padding-top: var(--space-8); overflow: hidden; }
 .footer-grid { display: grid; gap: var(--space-7); padding-bottom: var(--space-7); }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
-.footer-grid h4 { font-family: var(--f-ui); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 235, 225, .6); margin-bottom: var(--space-4); }
+.footer-grid h2 { font-family: var(--f-ui); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 235, 225, .6); margin-bottom: var(--space-4); }
 .footer-grid ul { display: grid; gap: .5rem; }
 .footer-grid a { text-decoration: none; color: rgba(243, 235, 225, .86); font-size: .98rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .3s, background-size .45s var(--ease); }
 .footer-grid a:hover { color: #fff; background-size: 100% 1px; }
@@ -620,7 +620,9 @@ html:not(.gs) .deck-card { grid-area: auto; width: auto; }
 .gs .zoom { height: 260svh; }
 .gs .zoom-sticky { position: sticky; top: 0; height: 100svh; }
 @media (max-width: 799px) {
-  .zoom-media { inset: auto 0 0; top: auto; height: auto; aspect-ratio: 3 / 2; }
+  /* Mobile: Bild bleibt randlos (kein leerer dunkler Bereich), Verlauf von oben für die Zeilen */
+  .zoom-media img { object-position: 60% 50%; }
+  .zoom-shade { background: linear-gradient(180deg, rgba(20, 11, 12, .9) 0%, rgba(20, 11, 12, .6) 55%, rgba(20, 11, 12, .3) 100%); }
   .zoom-sticky { align-items: start; }
   .zoom-text { padding-top: 6rem; }
 }

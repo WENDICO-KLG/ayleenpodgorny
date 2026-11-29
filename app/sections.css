@@ -218,3 +218,14 @@
 /* Galerie: einheitlicher Zuschnitt 4:5, Spalten enden bündig (Lightbox zeigt das ganze Bild) */
 .sp .mg-item img { aspect-ratio: 4 / 5; object-fit: cover; }
 .sp .lightbox-img img { aspect-ratio: auto; object-fit: contain; }
+
+/* Model-Galerie: Bildunterschrift auf hellen Fotos lesbar (dezenter Verlauf) */
+.sp .mg-item::after { content: ""; position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(to top, rgba(20, 11, 12, .5), rgba(20, 11, 12, 0)); border-radius: 0 0 var(--r-img) var(--r-img); pointer-events: none; }
+.sp .mg-item figcaption { z-index: 1; }
+/* Mobile: 2er-Raster in Originalreihenfolge, eine ungerade letzte Kachel geht über die volle Breite */
+@media (max-width: 899px) {
+  .sp .mg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; columns: auto; }
+  .sp .mg-item { margin-bottom: 0; }
+  .sp .mg-item--wide { grid-column: 1 / -1; }
+  .sp .mg-item--wide img { aspect-ratio: 3 / 2; }
+}

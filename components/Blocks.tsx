@@ -1,5 +1,4 @@
 import Link from "next/link";
-import "@/app/sections.css";
 import { ArrowRight } from "@/components/Arrows";
 import Img from "@/components/Img";
 import Marquee from "@/components/Marquee";

@@ -90,7 +90,7 @@ export default function ModelGallery({ shots }: { shots: Shot[] }) {
             {col.map((s) => {
               const i = shots.indexOf(s);
               return (
-                <figure key={s.img} className="mg-item">
+                <figure key={s.img} className={`mg-item${i === shots.length - 1 && shots.length % 2 ? " mg-item--wide" : ""}`} style={{ order: i }}>
                   <button type="button" onClick={(e) => show(i, e.currentTarget)} aria-label={`${s.alt} gross ansehen`}>
                     <Img name={s.img} alt={s.alt} sizes="(max-width: 900px) 50vw, 30vw" />
                   </button>
