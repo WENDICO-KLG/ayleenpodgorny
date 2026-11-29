@@ -20,8 +20,8 @@ Die Schriften liegen in `app/fonts/` (lateinische Subsets von Instrument Serif, 
 
 ## Bilder
 
-- Quellen: echte Fotos in `assets/images/originale/`, Editorial-Shooting in `assets/images/ai-png/08-editorial/` (KI-generiert)
-- Hero-Freisteller `assets/images/freigestellt/hero-portrait.png`: aus dem Kamera-Original (5184 × 3456) mit Apple Vision Personen-Segmentierung freigestellt (`tools/freistellen.swift person`, Maske kantenerhaltend hochgerechnet), danach mit `tools/hero-cutout.mjs` bereinigt (grüner Saum, Lichtsaum, Schärfe, Grading). Befehle stehen im Kopf von `hero-cutout.mjs`.
+- Nur echte Fotos: `assets/images/originale/` (inkl. Studio-Shooting aus Google Drive in `originale/drive/`). Keine KI-Bilder. Übersicht aller Bildschlüssel mit Quelle und Verwendung: [PHOTOS.md](PHOTOS.md)
+- Hero-Ebenen `assets/images/hero/` (Hintergrund + deckungsgleicher Freisteller, Quer- und Hochformat): Apple Vision Personen-Segmentierung (`tools/person-mask.swift`), Kante mit `tools/hero-cutout.mjs --match` bereinigt, Ebenen mit `tools/hero-layers.mjs` erzeugt. Befehle stehen im Kopf von `hero-layers.mjs`.
 - `node tools/build-images.mjs` erzeugt `public/img/` (WebP 640/1080/1800 + JPEG-Fallback) und `lib/images.json`
 - `components/Img.tsx` liefert `<picture>` mit `srcset`/`sizes`, Breite/Höhe (kein Layout-Springen) und Bildfokus aus `lib/site.ts` (`FOCUS`)
 

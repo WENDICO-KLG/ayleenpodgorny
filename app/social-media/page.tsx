@@ -10,7 +10,7 @@ import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, WENDICO } from "@/lib/site";
 
 const DESC = "Ayleen Podgorny ist Head of Social Media bei Wendico in der Schweiz: Ideen, Redaktionsplan, Foto- und Videoproduktion und Auswertung. Dazu ihr Social-Media-Workshop «Make it Click!» bei Swisscom.";
-export const metadata = pageMeta({ title: "Head of Social Media bei Wendico", description: DESC, path: "/social-media/", image: IMG.edKamera });
+export const metadata = pageMeta({ title: "Head of Social Media bei Wendico", description: DESC, path: "/social-media/", image: IMG.berge });
 
 const SURVEY = [
   { label: "Unterhaltung", value: 25 },
@@ -24,7 +24,7 @@ export default function SocialMediaPage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ name: "Social Media", path: "/social-media/", description: DESC })} />
-      <PageHero kicker="Wendico" title="Social *Media*" img={IMG.edKamera} alt="Ayleen hält eine analoge Kamera" />
+      <PageHero kicker="Wendico" title="Social *Media*" img={IMG.berge} alt="Ayleen fotografiert ein Bergpanorama mit dem Handy" />
 
       <section className="panel section">
         <div className="container split split--center">

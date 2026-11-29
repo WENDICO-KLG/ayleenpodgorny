@@ -14,30 +14,30 @@ import { HERO_SIZES, IMG, SITE_DESCRIPTION, type ImgName } from "@/lib/site";
 
 const ROLES: Role[] = [
   { href: "/ueber-mich/", title: "Mediamatik", org: "Swisscom · seit 2026", text: "Lehre als Mediamatikerin: Gestaltung, Kommunikation und Technik.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
-  { href: "/social-media/", title: "Social Media", org: "Wendico", text: "Head of Social Media: Ideen, Content und Community.", img: IMG.edKamera, alt: "Ayleen mit analoger Kamera" },
+  { href: "/social-media/", title: "Social Media", org: "Wendico", text: "Head of Social Media: Ideen, Content und Community.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
   { href: "/leistungssport/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
-  { href: "/model/", title: "Model", org: "Zürich", text: "Editorial, Kampagne und Content.", img: IMG.edBlazer, alt: "Editorial-Portrait von Ayleen im Blazer" },
+  { href: "/model/", title: "Model", org: "Zürich", text: "Editorial, Kampagne und Content.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
 ];
 
 const OFFERS: Offer[] = [
   { title: "Content *Creation*", meta: "Foto · Video · Reels", img: IMG.berge, alt: "" },
   { title: "Social *Media*", meta: "Konzept · Redaktionsplan · Community", img: IMG.workshop, alt: "" },
-  { title: "Model *Shootings*", meta: "Editorial · Kampagne · Beauty", img: IMG.edKinn, alt: "" },
+  { title: "Model *Shootings*", meta: "Editorial · Kampagne · Beauty", img: IMG.studioRoteLippen, alt: "" },
   { title: "Workshops & *Auftritte*", meta: "Präsentation · Moderation", img: IMG.praesentation, alt: "" },
 ];
 
 // Schwebende Editorial-Collage: Position, Breite und Scroll-Tempo je Bild
 const SCATTER: { img: ImgName; label: string; style: React.CSSProperties; speed: number }[] = [
-  { img: IMG.edKinn, label: "Editorial", style: { left: "1%", top: "4%", width: "19%" }, speed: 0.08 },
-  { img: IMG.edBlazer, label: "Kampagne", style: { left: "25%", top: "26%", width: "21%" }, speed: -0.06 },
-  { img: IMG.edClose, label: "Beauty", style: { left: "52%", top: "0%", width: "17%" }, speed: 0.12 },
-  { img: IMG.edSitzend, label: "Studio", style: { left: "75%", top: "20%", width: "23%" }, speed: -0.03 },
-  { img: IMG.edKamera, label: "Content", style: { left: "54%", top: "58%", width: "15%" }, speed: 0.14 },
+  { img: IMG.studioProfil, label: "Editorial", style: { left: "1%", top: "4%", width: "19%" }, speed: 0.08 },
+  { img: IMG.studioSwSitzend, label: "Kampagne", style: { left: "25%", top: "26%", width: "21%" }, speed: -0.06 },
+  { img: IMG.studioSwHaende, label: "Beauty", style: { left: "52%", top: "0%", width: "17%" }, speed: 0.12 },
+  { img: IMG.studioHocke, label: "Studio", style: { left: "75%", top: "20%", width: "23%" }, speed: -0.03 },
+  { img: IMG.lowkeyLocken, label: "Content", style: { left: "54%", top: "58%", width: "15%" }, speed: 0.14 },
 ];
 
 export default function HomePage() {
   // Hero-Freisteller früh laden (LCP)
-  preload("/img/hero-portrait-1100.webp", { as: "image", fetchPriority: "high", imageSrcSet: "/img/hero-portrait-700.webp 700w, /img/hero-portrait-1100.webp 1100w, /img/hero-portrait-1600.webp 1600w", imageSizes: HERO_SIZES });
+  preload("/img/hero-tall-cut-1080.webp", { as: "image", fetchPriority: "high", imageSrcSet: "/img/hero-tall-cut-640.webp 640w, /img/hero-tall-cut-1080.webp 1080w, /img/hero-tall-cut-1600.webp 1600w", imageSizes: HERO_SIZES });
 
   return (
     <>

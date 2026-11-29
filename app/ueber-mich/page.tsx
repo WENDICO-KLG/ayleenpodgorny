@@ -15,7 +15,7 @@ const JOURNEY: { when: string; what: string; img?: ImgName; alt?: string }[] = [
   { when: "Mit 12", what: "Filmkids-Ausbildung und Einstieg ins Synchronized Skating.", img: IMG.eisVier, alt: "Vier Skaterinnen im Training" },
   { when: "2023–24", what: "SRF Kids Reporterin: Podcasts und Interviews.", img: IMG.srf, alt: "Ayleen im SRF-Studio" },
   { when: "2026", what: "Lehre als Mediamatikerin bei Swisscom.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
-  { when: "Heute", what: "Head of Social Media bei Wendico, Team Starlight Switzerland, Model.", img: IMG.edKinn, alt: "Editorial-Portrait von Ayleen" },
+  { when: "Heute", what: "Head of Social Media bei Wendico, Team Starlight Switzerland, Model.", img: IMG.studioSeitlich, alt: "Studio-Portrait von Ayleen im weissen Shirt" },
 ];
 
 const TOOLS = [

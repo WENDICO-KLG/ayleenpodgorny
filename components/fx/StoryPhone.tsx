@@ -75,7 +75,7 @@ export default function StoryPhone() {
                 <p className="story-caption"><b>02 Planung</b>Jede Woche ein Plan.</p>
               </div>
               <div className={`story-slide story-slide--post${active === 2 ? " is-active" : ""}`}>
-                <figure className="story-post"><Img name={IMG.edKamera} alt="" sizes="16rem" /><span>Neuer Beitrag</span></figure>
+                <figure className="story-post"><Img name={IMG.sonnenbrille} alt="" sizes="16rem" /><span>Neuer Beitrag</span></figure>
                 <p className="story-caption"><b>03 Produktion</b>Foto, Video, Text.</p>
               </div>
               <div className={`story-slide story-slide--stats${active === 3 ? " is-active" : ""}`}>

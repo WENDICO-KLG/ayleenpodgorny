@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Swisscom Lehre", "Head of Social Media", "Wendico", "Model Zürich", "Synchronized Skating", "Team Starlight Switzerland", "Eiskunstlauf Schweiz", "SRF Kids Reporterin", "Filmkids"],
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.png", apple: "/favicon.png" },
-  openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("ed-wide", 1080), width: 1080, height: 608, alt: "Ayleen Podgorny" }] },
-  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [imgUrl("ed-wide", 1080)] },
+  openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("studio-quer", 1080), width: 1080, height: 720, alt: "Ayleen Podgorny" }] },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [imgUrl("studio-quer", 1080)] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   other: { "geo.region": "CH-ZH", "geo.placename": "Zürich", "geo.position": "47.3769;8.5417", ICBM: "47.3769, 8.5417", "content-language": "de-CH" },
 };

@@ -104,7 +104,7 @@ export default function HeroHome() {
 
         <figure className="hero-figure">
           <div className="hero-figure-inner">
-            <Img name={IMG.hero} alt="Ayleen Podgorny lächelt, Portrait" priority sizes={HERO_SIZES} />
+            <Img name={IMG.hero} alt="Ayleen Podgorny im weissen Shirt, Studio-Portrait" priority sizes={HERO_SIZES} />
           </div>
         </figure>
 

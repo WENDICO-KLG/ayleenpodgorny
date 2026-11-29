@@ -9,16 +9,16 @@ import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, type ImgName } from "@/lib/site";
 
 const DESC = "Ayleen Podgorny, Model aus Zürich: Editorial-, Kampagnen-, Beauty- und Content-Shootings. Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Leistungssport.";
-export const metadata = pageMeta({ title: "Model aus Zürich", description: DESC, path: "/model/", image: IMG.edBlazer });
+export const metadata = pageMeta({ title: "Model aus Zürich", description: DESC, path: "/model/", image: IMG.studioSwSitzend });
 
 const GALLERY: { img: ImgName; alt: string; caption: string }[] = [
-  { img: IMG.edKinn, alt: "Editorial-Portrait vor dunkelrotem Hintergrund", caption: "Editorial" },
+  { img: IMG.studioRoteLippen, alt: "Studio-Portrait mit roten Lippen", caption: "Editorial" },
   { img: IMG.nachtSwLachend, alt: "Lachend unter einer Strassenlaterne", caption: "Street" },
-  { img: IMG.edClose, alt: "Nahaufnahme in Schwarz-Weiss", caption: "Beauty" },
+  { img: IMG.studioSwHaende, alt: "Schwarz-weisses Portrait, Hände am Kinn", caption: "Beauty" },
   { img: IMG.bambus, alt: "Lachend vor Bambus", caption: "Natural" },
-  { img: IMG.edSitzend, alt: "Sitzend im Studio", caption: "Kampagne" },
+  { img: IMG.studioKniend, alt: "Kniend im Studio", caption: "Kampagne" },
   { img: IMG.nachtFarbig, alt: "Abends unter einer Strassenlaterne", caption: "Street" },
-  { img: IMG.edKamera, alt: "Mit analoger Kamera", caption: "Editorial" },
+  { img: IMG.studioHandKopf, alt: "Studio-Portrait, Hand im Haar", caption: "Editorial" },
   { img: IMG.berge, alt: "Fotografiert ein Bergpanorama", caption: "Content" },
 ];
 
@@ -26,7 +26,7 @@ export default function ModelPage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ name: "Model", path: "/model/", description: DESC })} />
-      <PageHero kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" img={IMG.edBlazer} alt="Schwarz-weisses Editorial-Portrait von Ayleen im Blazer" />
+      <PageHero kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" img={IMG.studioSwSitzend} alt="Schwarz-weisses Studio-Portrait von Ayleen" />
 
       <section className="panel section">
         <div className="container split split--wl split--center">
@@ -41,12 +41,12 @@ export default function ModelPage() {
             </R>
             <R><Link href="/kontakt/" className="btn">Shooting anfragen <ArrowRight /></Link></R>
           </div>
-          <R as="figure" className="photo photo--45" delay={0.1}><Img name={IMG.edSitzend} alt="Ayleen sitzt im Studio vor dunkelrotem Hintergrund" sizes="(max-width: 900px) 100vw, 40vw" /></R>
+          <R as="figure" className="photo photo--45" delay={0.1}><Img name={IMG.studioHocke} alt="Ayleen hockt im Studio vor grauem Hintergrund" sizes="(max-width: 900px) 100vw, 40vw" /></R>
         </div>
       </section>
 
       {/* Zwei Stärken, ein Bild */}
-      <SplitReveal left="Ausdruck" right="Haltung" img={IMG.edWide} alt="Editorial-Portrait von Ayleen im Studio" caption="Ausdruck aus der Filmausbildung, Haltung vom Eis" />
+      <SplitReveal left="Ausdruck" right="Haltung" img={IMG.studioQuer} alt="Studio-Portrait von Ayleen" caption="Ausdruck aus der Filmausbildung, Haltung vom Eis" />
 
       {/* Galerie: Parallax-Spalten, Klick öffnet gross */}
       <section className="section bg-cream">

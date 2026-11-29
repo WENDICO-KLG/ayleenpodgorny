@@ -45,7 +45,7 @@ export default function RoleDeck({ roles }: { roles: Role[] }) {
 
   return (
     <section ref={root} className="roles" style={{ ["--n" as string]: roles.length }} aria-labelledby="roles-title" data-own>
-      <div className="roles-sticky" style={{ backgroundImage: "url(/img/beton-1080.webp)" }}>
+      <div className="roles-sticky" style={{ backgroundImage: "url(/img/lowkey-schulter-1080.webp)" }}>
         <div className="container roles-grid">
           <div className="roles-side">
             <span className="kicker">Was ich mache</span>
