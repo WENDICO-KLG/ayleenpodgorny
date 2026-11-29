@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Arrows";
-import { CtaBand, PageHero } from "@/components/Blocks";
+import { CtaBand, Page, PageHero } from "@/components/Blocks";
 import { BarChart } from "@/components/Graphics";
 import { IconExternal } from "@/components/Icons";
 import Img from "@/components/Img";
@@ -22,9 +22,9 @@ const SURVEY = [
 
 export default function SocialMediaPage() {
   return (
-    <>
+    <Page id="social-media">
       <JsonLd data={pageJsonLd({ name: "Social Media", path: "/social-media/", description: DESC })} />
-      <PageHero kicker="Wendico" title="Social *Media*" img={IMG.berge} alt="Ayleen fotografiert ein Bergpanorama mit dem Handy" />
+      <PageHero index="02" kicker="Head of Social Media · Wendico" title="Social *Media*" lead="Ideen, Redaktionsplan, Foto- und Videoproduktion und Auswertung für die Kanäle von Wendico." img={IMG.berge} alt="Ayleen fotografiert ein Bergpanorama mit dem Handy" />
 
       <section className="panel section">
         <div className="container split split--center">
@@ -32,7 +32,7 @@ export default function SocialMediaPage() {
             <R><span className="kicker">Head of Social Media</span></R>
             <R><Mix text="Ich verantworte die Kanäle von *Wendico*." /></R>
             <R><p className="lead" style={{ margin: "1.25rem 0 1.75rem" }}>Von der ersten Idee bis zum veröffentlichten Beitrag, mit eigenem Blick durch die Kamera.</p></R>
-            <R><a href={WENDICO} className="btn-rect" target="_blank" rel="noopener noreferrer">wendico.ch <IconExternal /></a></R>
+            <R><a href={WENDICO} className="btn-rect" target="_blank" rel="noopener noreferrer">wendico.ch<span className="visually-hidden"> (öffnet in neuem Tab)</span> <IconExternal /></a></R>
           </div>
           <R delay={0.1}>
             <span className="kicker" style={{ marginBottom: "1rem" }}>Formate</span>
@@ -49,7 +49,7 @@ export default function SocialMediaPage() {
       {/* Fallbeispiel Workshop (Midnight-Karte) + echte Umfragedaten */}
       <section className="section bg-ivory">
         <div className="container">
-          <R as="article" className="tab" style={{ position: "relative", top: 0 }}>
+          <R as="article" className="tab tab--static">
             <div className="tab-head"><span>Fallbeispiel</span><span>Swisscom</span></div>
             <div className="tab-body">
               <div>
@@ -62,7 +62,7 @@ export default function SocialMediaPage() {
                 </dl>
                 <Link href="/portfolio/" className="btn-rect">Zum Portfolio <ArrowRight /></Link>
               </div>
-              <div className="tab-media"><Img name={IMG.workshop} alt="Ayleen präsentiert ihren Social-Media-Workshop" sizes="(max-width: 850px) 100vw, 35vw" /></div>
+              <div className="tab-media"><Img name={IMG.workshop} alt="Ayleen präsentiert ihren Social-Media-Workshop vor der Leinwand" sizes="(max-width: 849px) calc(100vw - 5rem), 34vw" /></div>
             </div>
           </R>
           <div className="mt-l">
@@ -72,6 +72,6 @@ export default function SocialMediaPage() {
       </section>
 
       <CtaBand title="Social Media für *deine* Marke?" text="Schreib mir, was du vorhast." />
-    </>
+    </Page>
   );
 }

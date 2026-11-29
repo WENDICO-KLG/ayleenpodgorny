@@ -1,29 +1,53 @@
 import Link from "next/link";
+import "@/app/sections.css";
 import { ArrowRight } from "@/components/Arrows";
 import Img from "@/components/Img";
 import Marquee from "@/components/Marquee";
 import { Mix, R, Serif } from "@/components/Type";
+import PageHeroFx from "@/components/fx/PageHeroFx";
 import type { ImgName } from "@/lib/site";
 
-// Unterseiten-Hero (Midnight): Bordeaux, Foto rechts, grosser Serifen-Titel
-export function PageHero({ kicker, title, img, alt, landscape = false }: { kicker: string; title: string; img: ImgName; alt: string; landscape?: boolean }) {
+// Wrapper jeder Unterseite: Stil-Bereich für app/sections.css
+export function Page({ id, children }: { id: string; children: React.ReactNode }) {
+  return <div className={`sp sp--${id}`}>{children}</div>;
+}
+
+// Unterseiten-Hero: Bordeaux, grosser Serifen-Titel links, Foto im gerundeten Rahmen rechts
+// (wie der Rahmen auf der Startseite). Mobile: Titel oben, Foto darunter.
+export function PageHero({
+  kicker, title, img, alt, lead, index, landscape = false,
+}: { kicker: string; title: string; img: ImgName; alt: string; lead?: string; index?: string; landscape?: boolean }) {
   return (
-    <section className={`page-hero${landscape ? " page-hero--landscape" : ""}`}>
-      <div className="container">
-        <figure className="page-hero-media"><Img name={img} alt={alt} priority sizes="(max-width: 800px) 100vw, 50vw" /></figure>
-        <div className="page-hero-text">
-          <span className="kicker">{kicker}</span>
+    <PageHeroFx className={`ph${landscape ? " ph--landscape" : ""}`}>
+      <div className="container ph-grid">
+        <div className="ph-text">
+          <p className="ph-kicker kicker">{index && <span className="ph-index">{index}</span>}{kicker}</p>
           <Serif as="h1" text={title} />
+          {lead && <p className="ph-lead">{lead}</p>}
         </div>
+        <figure className="ph-frame">
+          <Img name={img} alt={alt} priority sizes={landscape ? "(max-width: 899px) calc(100vw - 2.5rem), 46vw" : "(max-width: 899px) calc(100vw - 2.5rem), 36vw"} />
+        </figure>
       </div>
-    </section>
+    </PageHeroFx>
+  );
+}
+
+// Kopfzeile einer Sektion: Kicker + Titel (+ optionaler Text)
+export function Head({ kicker, title, text, center = false, size }: { kicker: string; title: string; text?: string; center?: boolean; size?: "sm" | "xl" }) {
+  return (
+    <div className={`sp-head${center ? " sp-head--center" : ""}`}>
+      <R><span className="kicker">{kicker}</span></R>
+      <Mix text={title} size={size} />
+      {text && <R><p className="sp-head-text">{text}</p></R>}
+    </div>
   );
 }
 
 // Kontakt-Band (dunkel)
 export function CtaBand({ title = "Lass uns *zusammenarbeiten*", text = "Für Shootings, Social Media und Kooperationen." }: { title?: string; text?: string }) {
   return (
-    <section className="cta-band dark dark--wine section--tight" style={{ paddingBlock: "clamp(4rem, 8vw, 6rem) clamp(7rem, 13vw, 11rem)" }}>
+    <section className="cta-band dark dark--wine">
       <Marquee text="Schreib mir ✦" ghost />
       <div className="container">
         <R>
@@ -43,7 +67,7 @@ export function Facts({ items }: { items: { value: string; label: string }[] }) 
       {items.map((f, i) => (
         <R key={f.label} className="fact" delay={i * 0.06}>
           <dt className="visually-hidden">{f.label}</dt>
-          <dd style={{ margin: 0 }}><strong>{f.value}</strong><span>{f.label}</span></dd>
+          <dd style={{ margin: 0 }}><strong>{f.value}</strong><span aria-hidden="true">{f.label}</span></dd>
         </R>
       ))}
     </dl>

@@ -1,6 +1,7 @@
-import { CtaBand, Facts, PageHero } from "@/components/Blocks";
+import { CtaBand, Facts, Head, Page, PageHero } from "@/components/Blocks";
 import { Wave } from "@/components/Graphics";
 import { IconPlay } from "@/components/Icons";
+import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL } from "@/lib/site";
@@ -16,9 +17,9 @@ const EPISODES = [
 
 export default function SrfKidsPage() {
   return (
-    <>
+    <Page id="srf-kids">
       <JsonLd data={pageJsonLd({ name: "SRF Kids Reporterin", path: "/srf-kids/", description: DESC, extra: EPISODES.map((e) => ({ "@type": "PodcastEpisode", name: e.title, url: e.href, publisher: { "@type": "Organization", name: "SRF Kids" }, contributor: { "@id": `${SITE_URL}/#person` } })) })} />
-      <PageHero kicker="2023 – 2024" title="SRF Kids *Reporterin*" img={IMG.srf} alt="Ayleen schreibt im roten SRF-Studio" landscape />
+      <PageHero index="Archiv" kicker="2023 – 2024" title="SRF Kids *Reporterin*" lead="Podcast-Beiträge über Mobbing, Philosophie und Aufklärung, veröffentlicht auf srf.ch." img={IMG.srf} alt="Ayleen schreibt als SRF Kids Reporterin im roten Studio" landscape />
 
       <section className="panel section">
         <div className="container">
@@ -36,7 +37,7 @@ export default function SrfKidsPage() {
 
       <section className="section bg-cream" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="head"><R><span className="kicker">Reinhören bei SRF</span></R></div>
+          <Head kicker="Reinhören bei SRF" title="Drei *Beiträge*" />
           <div className="episodes">
             {EPISODES.map((e, i) => (
               <R key={e.href} delay={i * 0.08}>
@@ -45,7 +46,7 @@ export default function SrfKidsPage() {
                   <h3>{e.title}</h3>
                   <p>{e.text}</p>
                   <Wave seed={i + 3} />
-                  <span className="episode-foot"><span className="play"><IconPlay /></span>Auf srf.ch anhören</span>
+                  <span className="episode-foot"><span className="play"><IconPlay /></span>Auf srf.ch anhören<span className="visually-hidden"> (öffnet in neuem Tab)</span></span>
                 </a>
               </R>
             ))}
@@ -53,7 +54,24 @@ export default function SrfKidsPage() {
         </div>
       </section>
 
+      {/* Hinter den Kulissen: echte Fotos aus der SRF-Kids-Zeit */}
+      <section className="section bg-ivory">
+        <div className="container">
+          <Head kicker="Hinter den Kulissen" title="Im Team von *SRF Kids*" />
+          <div className="sp-duo">
+            <R as="figure" className="sp-figure">
+              <div className="photo"><Img name={IMG.srfGruppe} alt="Die SRF Kids Reporterinnen und Reporter als Gruppe auf einer Treppe" sizes="(max-width: 759px) calc(100vw - 2.5rem), 54vw" /></div>
+              <figcaption>Das Reporter-Team</figcaption>
+            </R>
+            <R as="figure" className="sp-figure" delay={0.1}>
+              <div className="photo"><Img name={IMG.srfRunde} alt="Gesprächsrunde im SRF-Kids-Studio" sizes="(max-width: 759px) calc(100vw - 2.5rem), 44vw" /></div>
+              <figcaption>Gesprächsrunde im Studio</figcaption>
+            </R>
+          </div>
+        </div>
+      </section>
+
       <CtaBand />
-    </>
+    </Page>
   );
 }

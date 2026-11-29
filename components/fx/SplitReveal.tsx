@@ -6,29 +6,28 @@ import Img from "@/components/Img";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import type { ImgName } from "@/lib/site";
 
-// Zwei grosse Wörter gleiten auseinander, dazwischen wächst ein Bild auf volle Breite.
+// Zwei grosse Wörter gleiten leicht auseinander, darunter öffnet sich ein breites Bild.
+// Kein Pinning mehr (ruhiger, kein Scroll-Stau); scrub nur auf transform/clip-path.
 export default function SplitReveal({ left, right, img, alt, caption }: { left: string; right: string; img: ImgName; alt: string; caption?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       const q = gsap.utils.selector(root);
-      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6 } });
-      tl.fromTo(q(".sr-media"), { clipPath: "inset(16% 13% 16% 57%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1 }, 0)
-        .fromTo(q(".sr-media img"), { scale: 1.3 }, { scale: 1, duration: 1 }, 0)
-        .to(q(".sr-left"), { xPercent: -70, opacity: 0, duration: 0.8 }, 0.1)
-        .to(q(".sr-right"), { xPercent: 70, opacity: 0, duration: 0.8 }, 0.1)
-        .from(q(".sr-caption"), { opacity: 0, y: 16, duration: 0.25 }, 0.8)
-        .to({}, { duration: 0.3 });
+      const st = { trigger: root.current, start: "top 85%", end: "center 45%", scrub: 0.6 };
+      gsap.fromTo(q(".sr2-media"), { clipPath: "inset(10% 14% 10% 14% round 1.5rem)" }, { clipPath: "inset(0% 0% 0% 0% round 1.1rem)", ease: "none", scrollTrigger: st });
+      gsap.fromTo(q(".sr2-media img"), { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: st });
+      gsap.fromTo(q(".sr2-words span:first-child"), { xPercent: 18 }, { xPercent: 0, ease: "none", scrollTrigger: st });
+      gsap.fromTo(q(".sr2-words span:last-child"), { xPercent: -18 }, { xPercent: 0, ease: "none", scrollTrigger: st });
     });
   }, { scope: root });
 
   return (
-    <section ref={root} className="sr" data-own>
-      <div className="sr-sticky">
-        <figure className="sr-media"><Img name={img} alt={alt} sizes="100vw" /></figure>
-        <p className="sr-words" aria-hidden="true"><span className="sr-left">{left}</span><span className="sr-right">{right}</span></p>
-        {caption && <p className="sr-caption kicker">{caption}</p>}
+    <section ref={root} className="sr2" data-own>
+      <div className="container">
+        <p className="sr2-words" aria-hidden="true"><span>{left}</span><span>{right}</span></p>
+        <figure className="sr2-media"><Img name={img} alt={alt} sizes="(max-width: 1320px) calc(100vw - 2.5rem), 1280px" /></figure>
+        {caption && <p className="sr2-caption kicker">{caption}</p>}
       </div>
     </section>
   );
