@@ -1,5 +1,5 @@
 import { CtaBand, Head, Page, PageHero } from "@/components/Blocks";
-import { IconCamera, IconLayers, IconPhone, IconStage } from "@/components/Icons";
+import IndexRows from "@/components/fx/IndexRows";
 import { Mix, R } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL } from "@/lib/site";
@@ -10,10 +10,10 @@ export const metadata = pageMeta({ title: "Lehre als Mediamatikerin", descriptio
 
 // Allgemeine Beschreibung des Berufs Mediamatiker/in EFZ (keine Angaben zum Lehrbetrieb)
 const FIELDS = [
-  { title: "Gestaltung", text: "Bild, Grafik, Video, Audio und Web gestalten.", Icon: IconCamera },
-  { title: "Kommunikation", text: "Inhalte planen, Zielgruppen erreichen, Marketing.", Icon: IconPhone },
-  { title: "Informatik", text: "Geräte, Software und Webtechnik einrichten und betreuen.", Icon: IconLayers },
-  { title: "Projekte", text: "Planen, organisieren und präsentieren.", Icon: IconStage },
+  { title: "Gestaltung", text: "Bild, Grafik, Video, Audio und Web gestalten." },
+  { title: "Kommunikation", text: "Inhalte planen, Zielgruppen erreichen, Marketing." },
+  { title: "Informatik", text: "Geräte, Software und Webtechnik einrichten und betreuen." },
+  { title: "Projekte", text: "Planen, organisieren und präsentieren." },
 ];
 
 export default function LehrePage() {
@@ -43,13 +43,7 @@ export default function LehrePage() {
       <section className="section bg-cream">
         <div className="container">
           <Head kicker="Der Beruf" title="Was ist *Mediamatik?*" text="Mediamatikerin EFZ ist eine vierjährige berufliche Grundbildung in der Schweiz. Sie verbindet Gestaltung, Kommunikation, Informatik und Projektarbeit." />
-          <ul className="flow lehre-flow">
-            {FIELDS.map(({ title, text, Icon }, i) => (
-              <R as="li" key={title} delay={i * 0.08}>
-                <div className="flow-node"><Icon className="icon" /><span className="kicker">0{i + 1}</span><h3>{title}</h3><p>{text}</p></div>
-              </R>
-            ))}
-          </ul>
+          <IndexRows items={FIELDS} />
         </div>
       </section>
 
