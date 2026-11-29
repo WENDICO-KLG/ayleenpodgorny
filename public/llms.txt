@@ -4,14 +4,11 @@
 
 ## Seiten
 
-- [Start](https://ayleenpodgorny.ch/): Überblick über die vier Bereiche
-- [Über mich](https://ayleenpodgorny.ch/ueber-mich/): Kurzprofil, Werdegang, Werkzeuge
-- [Social Media](https://ayleenpodgorny.ch/social-media/): Head of Social Media bei Wendico, Ablauf, Workshop-Umfrage
-- [Eiskunstlauf](https://ayleenpodgorny.ch/leistungssport/): Synchronized Skating, Team Starlight Switzerland
-- [Model](https://ayleenpodgorny.ch/model/): Editorial-, Kampagnen- und Content-Shootings
-- [Portfolio](https://ayleenpodgorny.ch/portfolio/): Workshop «Make it Click!», Flyer, Visitenkarte & Logo, Kennenlern-Bingo
-- [SRF Kids](https://ayleenpodgorny.ch/srf-kids/): drei Podcast-Beiträge auf srf.ch
-- [Filmkids](https://ayleenpodgorny.ch/filmkids/): Schauspiel- und Filmausbildung
+- [Start](https://ayleenpodgorny.ch/): Überblick über alle Bereiche
+- [Model](https://ayleenpodgorny.ch/model/): Editorial-, Kampagnen- und Content-Shootings, Filmkids-Ausbildung als Hintergrund
+- [Eiskunstlauf](https://ayleenpodgorny.ch/eiskunstlauf/): Synchronized Skating, Team Starlight Switzerland
+- [Portfolio](https://ayleenpodgorny.ch/portfolio/): Arbeitsproben, Social Media bei Wendico, SRF Kids Podcast-Beiträge
+- [Lehre](https://ayleenpodgorny.ch/lehre/): Lehre als Mediamatikerin bei Swisscom (seit 2026) und Projekte aus der Ausbildung
 - [Kontakt](https://ayleenpodgorny.ch/kontakt/): LinkedIn, geschäftlich über Wendico
 
 ## Fakten
