@@ -145,7 +145,7 @@
 .sp .flow-more { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; font-family: var(--f-ui); font-size: .6rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--bordeaux); }
 .sp .film-frame { border-radius: .35rem; }
 
-/* ---------- Leistungssport ---------- */
+/* ---------- Eiskunstlauf ---------- */
 .sp .graphic-card { border-radius: var(--r-card); margin-top: clamp(2rem, 4vw, 3rem); }
 @media (min-width: 800px) { .sp .graphic-card--wide { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 2rem; } .sp .graphic-card--wide .week { margin: 0; padding: 0; } }
 .sp .week span { border-radius: .5rem; }

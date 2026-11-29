@@ -16,7 +16,7 @@ const set = (n: string) => W[n].widths.map((w) => `/img/${n}-${w}.webp ${w}w`).j
 
 // Teaser der Unterseiten (Kartendeck). Kontakt folgt am Ende als eigenes Band.
 const ROLES: Role[] = [
-  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Leistungssport.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
+  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Eiskunstlauf.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
   { href: "/eiskunstlauf/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader, 4–5 Trainings pro Woche.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
   { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
   { href: "/lehre/", title: "Lehre", org: "Swisscom · seit 2026", text: "Lehre als Mediamatikerin: Gestaltung, Kommunikation und Technik.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
