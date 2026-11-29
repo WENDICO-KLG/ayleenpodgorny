@@ -1,0 +1,15 @@
+/* Eiskunstlauf: Teamresultate (nur diese Seite) */
+.sp--eiskunstlauf .results { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 900px) { .sp--eiskunstlauf .results { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+.sp--eiskunstlauf .results-card { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r-card); padding: 1.6rem 1.4rem; }
+.sp--eiskunstlauf .results-card h3 { font-family: var(--f-serif); text-transform: uppercase; font-size: 1.7rem; line-height: 1; color: var(--bordeaux); margin-bottom: 1rem; }
+.sp--eiskunstlauf .results-list { list-style: none; margin: 0; padding: 0; }
+.sp--eiskunstlauf .results-list li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; padding: .65rem 0; border-top: 1px solid var(--line); font-size: .98rem; }
+.sp--eiskunstlauf .results-list li:first-child { border-top: 0; }
+.sp--eiskunstlauf .results-list strong { font-family: var(--f-serif); font-weight: 400; font-size: 1.35rem; color: var(--bordeaux); }
+.sp--eiskunstlauf .results-note { margin-top: 1.25rem; font-size: .85rem; opacity: .75; }
+.sp--eiskunstlauf .values { display: grid; gap: .75rem; margin-top: 2rem; list-style: none; padding: 0; }
+@media (min-width: 900px) { .sp--eiskunstlauf .values { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+.sp--eiskunstlauf .values li { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r-card); padding: 1.6rem 1.4rem; }
+.sp--eiskunstlauf .values h3 { font-family: var(--f-serif); text-transform: uppercase; font-size: 1.7rem; line-height: 1; color: var(--bordeaux); }
+.sp--eiskunstlauf .values p { font-size: .98rem; line-height: 1.5; margin-top: .5rem; }
