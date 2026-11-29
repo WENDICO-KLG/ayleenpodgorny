@@ -96,25 +96,6 @@ export default function HomePage() {
         <Marquee text="Ayleen Podgorny" ghost />
       </section>
 
-      {/* Arbeiten (Midnight: Cream-Panel mit runden Ecken) */}
-      <section className="panel section">
-        <div className="container work">
-          <div>
-            <span className="kicker">Ausgewählte Arbeiten</span>
-            <Mix text="Arbeiten, die *wirken*" size="xl" />
-            <R><p>Ein eigener Social-Media-Workshop vor über 20 Gästen, ein Logo aus den eigenen Initialen, Flyer und Gestaltung für Events.</p></R>
-            <R><Link href="/portfolio/" className="btn-rect">Portfolio <ArrowRight /></Link></R>
-          </div>
-          <div className="frame-wrap">
-            <div className="frame" data-speed="-0.08">
-              <div><Img name={IMG.workshop} alt="Ayleen hält ihren Social-Media-Workshop" sizes="280px" /></div>
-              <div className="contain"><Img name={IMG.makeItClick} alt="Titelgrafik «Make it Click!»" sizes="280px" /></div>
-              <div className="contain"><Img name={IMG.visitenkarte} alt="Visitenkarte mit AP-Monogramm" sizes="280px" /></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Bild öffnet sich, Zeilen fahren herein */}
       <ZoomLines img={IMG.eisFormation} kicker="Vier Rollen, eine Haltung" lines={["Mediamatik.", "Social Media.", "Eiskunstlauf.", "Model."]} />
 

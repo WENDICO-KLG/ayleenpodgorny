@@ -223,16 +223,6 @@ body.nav-open { overflow: hidden; }
 .statement.with-ghost { padding-bottom: clamp(6rem, 13vw, 11rem); }
 @media (max-width: 799px) { .photo-row { grid-template-columns: repeat(2, 1fr); } .photo-row figure:nth-child(5) { display: none; } }
 
-/* ---------- Midnight: Arbeiten mit Bildrahmen ---------- */
-.work { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 900px) { .work { grid-template-columns: 1.2fr .8fr; gap: 5rem; } }
-.work .mix { margin: .9rem 0 1.4rem; }
-.work p { margin-bottom: 1.5rem; max-width: 30rem; }
-.frame { background: #fff; padding: .6rem; display: grid; gap: .6rem; width: min(100%, 17rem); margin-inline: auto; box-shadow: 0 25px 50px rgba(31, 20, 21, .18); transform: rotate(1.5deg); }
-.frame > div { aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-.frame .contain img { object-fit: contain; padding: .4rem; background: #fff; }
-
 /* ---------- Midnight: Ghost-Statement auf Foto ---------- */
 .ghost { position: relative; overflow: hidden; background: var(--night); color: var(--cream); padding-block: clamp(5rem, 10vw, 8rem); }
 .ghost-bg { position: absolute; inset: 0; }
@@ -505,8 +495,7 @@ a.flow-node:hover { background: var(--blush); }
 }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 
-/* Hochformat-Fotos in Rahmen/Tabs nicht quer beschneiden */
-.frame > div:first-child { aspect-ratio: 4 / 5; }
+/* Hochformat-Fotos in Tabs nicht quer beschneiden */
 .tab-media { aspect-ratio: 4 / 5; max-height: 30rem; }
 .tab-media.contain { aspect-ratio: 4 / 3; max-height: none; }
 @media (min-width: 850px) { .tab-media:not(.contain) { justify-self: end; width: min(100%, 24rem); } }
@@ -603,11 +592,8 @@ html:not(.gs) .deck-card { grid-area: auto; width: auto; }
 @media (max-width: 799px) { .edit-row { grid-template-columns: 1fr 1fr; } .edit-item:nth-child(even) { margin-top: 3rem; } .edit-item:nth-child(3) { margin-top: -1.5rem; } }
 .statement.with-ghost { padding-bottom: clamp(7rem, 14vw, 12rem); }
 
-/* Arbeiten: Rahmen schwebt */
-.frame-wrap { display: grid; place-items: center; }
-
 /* ---------- Zoom mit Zeilen ---------- */
-.zoom { position: relative; background: var(--night); color: var(--cream); }
+.zoom { position: relative; z-index: 2; margin-top: calc(-1 * var(--radius-panel)); border-radius: var(--radius-panel) var(--radius-panel) 0 0; overflow: clip; background: var(--night); color: var(--cream); }
 .zoom-sticky { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: center; }
 .zoom-media { position: absolute; inset: 0; margin: 0; }
 .zoom-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
