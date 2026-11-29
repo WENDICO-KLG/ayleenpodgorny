@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PUBLIC_CONTEXTS = new Set(["deploy-preview", "branch-deploy", "dev"]);
 const challenge = 'Basic realm="Ayleen Podgorny", charset="UTF-8"';
 
 function unauthorized() {
@@ -24,6 +25,11 @@ export function proxy(request: NextRequest) {
   const password = process.env.SITE_PASSWORD;
 
   if (!username || !password) {
+    // Preview deploys (deploy-preview / branch-deploy) have no credentials set on
+    // purpose, so they are public. Production (or an unknown context) still fails closed.
+    if (PUBLIC_CONTEXTS.has(process.env.DEPLOY_CONTEXT ?? "")) {
+      return NextResponse.next();
+    }
     return new Response("Site-Zugangsdaten sind nicht konfiguriert.", {
       status: 503,
       headers: { "Cache-Control": "no-store" },
