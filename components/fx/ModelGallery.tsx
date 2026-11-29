@@ -14,6 +14,8 @@ export default function ModelGallery({ shots }: { shots: Shot[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const from = useRef<DOMRect | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  // Alle Kacheln haben 4:5 (sections.css): reihum verteilt enden die Spalten bündig
   const cols: Shot[][] = [[], [], []];
   shots.forEach((s, i) => cols[i % 3].push(s));
 
@@ -23,7 +25,7 @@ export default function ModelGallery({ shots }: { shots: Shot[] }) {
       const q = gsap.utils.selector(root);
       // Spalten starten bündig (nichts ragt in den Titel) und laufen unterschiedlich weit
       (q(".mg-col") as HTMLElement[]).forEach((col, i) => {
-        const y = [30, -70, 60][i];
+        const y = [20, -50, 30][i];
         gsap.fromTo(col, { y: 0 }, { y, ease: "none", scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom 20%", scrub: true } });
       });
       // Cursor-Hinweis "Ansehen"
@@ -42,8 +44,8 @@ export default function ModelGallery({ shots }: { shots: Shot[] }) {
     });
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>(".mg-item", root.current).forEach((el) => {
-        gsap.from(el, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.3, ease: "apio", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
-        gsap.from(el.querySelector("img"), { scale: 1.3, duration: 1.7, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+        gsap.from(el, { clipPath: "inset(100% 0% 0% 0% round 1rem)", duration: 1.3, ease: "apio", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+        gsap.from(el.querySelector("img"), { scale: 1.12, duration: 1.6, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
       });
     });
   }, { scope: root });
@@ -74,7 +76,11 @@ export default function ModelGallery({ shots }: { shots: Shot[] }) {
     return () => { window.removeEventListener("keydown", key); lenis?.start(); };
   }, [open, shots.length]);
 
-  const show = (i: number, el: HTMLElement) => { from.current = el.querySelector("img")?.getBoundingClientRect() ?? null; setOpen(i); };
+  // Nach dem Schliessen den Fokus zurück auf das geöffnete Vorschaubild
+  useEffect(() => {
+    if (open === null && opener.current) { opener.current.focus({ preventScroll: true }); opener.current = null; }
+  }, [open]);
+  const show = (i: number, el: HTMLElement) => { opener.current = el; from.current = el.querySelector("img")?.getBoundingClientRect() ?? null; setOpen(i); };
 
   return (
     <div ref={root} className="mg" data-own>

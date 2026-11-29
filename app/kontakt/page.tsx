@@ -1,4 +1,5 @@
 import { ArrowRight } from "@/components/Arrows";
+import { Page } from "@/components/Blocks";
 import Img from "@/components/Img";
 import { Serif } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
@@ -14,19 +15,24 @@ export default function KontaktPage() {
     { label: "Geschäftlich", title: "Anfrage über Wendico", href: WENDICO_KONTAKT, ext: true },
   ];
   return (
-    <>
+    <Page id="kontakt">
       <JsonLd data={pageJsonLd({ name: "Kontakt", path: "/kontakt/", description: DESC, extra: [{ "@type": "ContactPage", name: "Kontakt" }] })} />
-      <section className="contact">
+      <section className="contact dark">
         <div className="contact-text">
-          <span className="kicker" style={{ color: "rgba(243,235,225,.65)" }}>Kontakt</span>
+          <span className="kicker">Kontakt</span>
           <Serif as="h1" text="Sag *hallo*" />
           <p>Für Shootings, Social Media, Workshops und Kooperationen.</p>
+          <ul className="chips contact-topics dark" aria-label="Themen">
+            {["Shootings", "Social Media", "Workshops", "Kooperationen"].map((t) => <li key={t} className="chip">{t}</li>)}
+          </ul>
+          <h2 className="visually-hidden">So erreichst du mich</h2>
           <ul className="ways">
             {ways.map((w) => (
               <li key={w.href}>
                 <a href={w.href} {...(w.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className="kicker">{w.label}</span>
                   <strong>{w.title}</strong>
+                  {w.ext && <span className="visually-hidden"> (öffnet in neuem Tab)</span>}
                   <ArrowRight />
                 </a>
               </li>
@@ -34,8 +40,8 @@ export default function KontaktPage() {
           </ul>
           <span className="script contact-sign" data-sign aria-hidden="true">Ayleen</span>
         </div>
-        <figure className="contact-media"><Img name={IMG.nachtFarbig} alt="Ayleen abends unter einer Strassenlaterne" priority sizes="(max-width: 900px) 100vw, 45vw" /></figure>
+        <figure className="contact-media"><Img name={IMG.nachtFarbig} alt="Ayleen abends unter einer Strassenlaterne, in warmem Licht" priority sizes="(max-width: 899px) calc(100vw - 2rem), 42vw" /></figure>
       </section>
-    </>
+    </Page>
   );
 }

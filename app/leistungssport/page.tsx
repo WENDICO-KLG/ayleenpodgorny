@@ -1,4 +1,4 @@
-import { CtaBand, Facts, PageHero } from "@/components/Blocks";
+import { CtaBand, Facts, Head, Page, PageHero } from "@/components/Blocks";
 import { IceTraces } from "@/components/Graphics";
 import Img from "@/components/Img";
 import { Mix, R } from "@/components/Type";
@@ -20,17 +20,14 @@ const JOURNEY = [
 
 export default function LeistungssportPage() {
   return (
-    <>
+    <Page id="leistungssport">
       <JsonLd data={pageJsonLd({ name: "Eiskunstlauf", path: "/leistungssport/", description: DESC, extra: [{ "@type": "SportsTeam", name: "Team Starlight Switzerland", sport: "Synchronized Skating", member: { "@id": `${SITE_URL}/#person` } }] })} />
-      <PageHero kicker="Team Starlight Switzerland" title="Auf dem *Eis*" img={IMG.eisJubel} alt="Zwei Skaterinnen jubeln mit Medaillen" />
+      <PageHero index="03" kicker="Team Starlight Switzerland" title="Auf dem *Eis*" lead="Synchronized Skating im Schweizer Nachwuchskader von Swiss Ice Skating." img={IMG.eisJubel} alt="Zwei Skaterinnen in Wettkampfkostümen jubeln mit ihren Medaillen" />
 
       <section className="panel section panel--traces">
         <IceTraces />
         <div className="container">
-          <div className="head">
-            <R><span className="kicker">Spitzensport</span></R>
-            <Mix text="Synchronized Skating im *Schweizer* Nachwuchskader." />
-          </div>
+          <Head kicker="Spitzensport" title="Synchronized Skating im *Schweizer* Nachwuchskader." />
           <Facts items={[
             { value: "4–5", label: "Trainings pro Woche" },
             { value: "bis 16", label: "Läuferinnen gleichzeitig auf dem Eis" },
@@ -54,10 +51,7 @@ export default function LeistungssportPage() {
       {/* Zeitstrahl */}
       <section className="section bg-ivory">
         <div className="container">
-          <div className="head">
-            <R><span className="kicker">Mein Weg</span></R>
-            <Mix text="Vom ersten Schritt bis zum *Kader*" />
-          </div>
+          <Head kicker="Mein Weg" title="Vom ersten Schritt bis zum *Kader*" />
           <ol className="journey" style={{ ["--n" as string]: JOURNEY.length }}>
             {JOURNEY.map((j, i) => (
               <R as="li" key={j.when} className="journey-step" delay={i * 0.08}>
@@ -73,12 +67,13 @@ export default function LeistungssportPage() {
         kicker="Eindrücke"
         title={<Mix text="Training und *Wettkampf*" />}
         items={[
-          { img: IMG.eisBewegung, alt: "Synchronized Skaterinnen gleiten über das Eis", caption: "Kür" },
-          { img: IMG.eisTeam, alt: "Das Team in Kostümen auf dem Eis", caption: "Team" },
+          { img: IMG.eisBewegung, alt: "Synchronized Skaterinnen gleiten in Formation über das Eis", caption: "Kür" },
+          { img: IMG.eisTeam, alt: "Das Team Starlight Switzerland in Kostümen auf dem Eis", caption: "Team" },
           { img: IMG.eisVier, alt: "Vier Skaterinnen Arm in Arm im Training", caption: "Training" },
-          { img: IMG.eisMedaillen, alt: "Hände mit Goldmedaillen", caption: "Medaillen" },
+          { img: IMG.eisBande, alt: "Das Team in Kostümen jubelt gemeinsam hinter der Bande", caption: "Team" },
+          { img: IMG.eisMedaillen, alt: "Hände halten Goldmedaillen", caption: "Medaillen" },
           { img: IMG.eisPokal, alt: "Hände halten einen goldenen Pokal", caption: "Pokal" },
-          { img: IMG.eisReise, alt: "Das Team auf Reisen in einer Kathedrale", caption: "Unterwegs" },
+          { img: IMG.eisReise, alt: "Das Team auf Wettkampfreise in einer Kathedrale", caption: "Unterwegs" },
         ]}
       />
 
@@ -91,6 +86,6 @@ export default function LeistungssportPage() {
       </section>
 
       <CtaBand />
-    </>
+    </Page>
   );
 }

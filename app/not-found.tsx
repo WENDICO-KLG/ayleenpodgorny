@@ -1,14 +1,21 @@
 import Link from "next/link";
+import { Page } from "@/components/Blocks";
 import { Serif } from "@/components/Type";
 
 export default function NotFound() {
   return (
-    <section className="section bg-blush" style={{ minHeight: "70vh", display: "grid", placeItems: "center", textAlign: "center" }}>
-      <div className="container">
-        <span className="kicker">404</span>
-        <Serif as="h1" text="Seite nicht *gefunden*" style={{ fontSize: "clamp(3rem, 9vw, 7rem)", margin: "1rem 0 2rem" }} />
-        <Link href="/" className="btn">Zur Startseite</Link>
-      </div>
-    </section>
+    <Page id="404">
+      <section className="sp-404 section">
+        <div className="container">
+          <span className="kicker">Fehler 404</span>
+          <Serif as="h1" text="Seite nicht *gefunden*" />
+          <p>Diese Seite gibt es nicht (mehr). Vielleicht hilft einer dieser Wege weiter.</p>
+          <div className="sp-404-links">
+            <Link href="/" className="btn">Zur Startseite</Link>
+            <Link href="/kontakt/" className="btn btn--ghost">Kontakt</Link>
+          </div>
+        </div>
+      </section>
+    </Page>
   );
 }
