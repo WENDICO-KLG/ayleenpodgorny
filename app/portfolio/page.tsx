@@ -52,7 +52,7 @@ export default function PortfolioPage() {
   return (
     <Page id="portfolio">
       <JsonLd data={pageJsonLd({ name: "Portfolio", path: "/portfolio/", description: DESC, extra: ld })} />
-      <PageHero index="03" kicker="Portfolio" title="Ausgewählte *Arbeiten*" lead="Projekte aus der Lehre bei Swisscom, Social Media für Wendico und Podcast-Beiträge für SRF Kids." img={IMG.workshop} alt="Ayleen steht vor der Leinwand und hält ihren Social-Media-Workshop" />
+      <PageHero index="02" kicker="Portfolio" title="Ausgewählte *Arbeiten*" lead="Projekte aus der Lehre bei Swisscom, Social Media für Wendico und Podcast-Beiträge für SRF Kids." img={IMG.workshop} alt="Ayleen steht vor der Leinwand und hält ihren Social-Media-Workshop" />
 
       {/* Überblick */}
       <section className="panel section">

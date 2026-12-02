@@ -620,27 +620,6 @@ html:not(.gs) .deck-card { grid-area: auto; width: auto; }
 .offer-float img { width: 100%; height: 100%; object-fit: cover; }
 @media (pointer: coarse), (max-width: 899px) { .offer-float { display: none; } }
 
-/* ---------- Kufenspuren ---------- */
-.panel--traces { overflow: hidden; }
-.panel--traces .container { position: relative; }
-.ice-traces { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--bordeaux); opacity: .28; pointer-events: none; }
-.graphic-card--wide { margin-top: 1rem; display: grid; gap: 1rem; align-items: end; }
-@media (min-width: 800px) { .graphic-card--wide { grid-template-columns: 1fr 1.4fr; } }
-.graphic-card--wide .week { margin: 0; padding: 0; }
-
-/* ---------- Formationen ("In Formation") ---------- */
-.formation-scene { position: relative; background: var(--wine); color: var(--cream); }
-.formation-sticky { position: relative; overflow: hidden; padding-block: clamp(4rem, 8vw, 6rem); }
-.formation-grid { display: grid; justify-items: center; gap: clamp(1rem, 3vh, 2rem); text-align: center; }
-.formation-scene .mix { color: var(--cream); font-size: clamp(2.6rem, 6vw, 5.2rem); }
-.formation-svg { display: block; width: min(100%, calc(58svh * 4 / 3), 52rem); height: auto; aspect-ratio: 4 / 3; color: var(--cream); overflow: visible; }
-.formation-svg .f-dot circle:last-child { fill: var(--cream); }
-.formation-svg .f-me circle:last-child { fill: var(--blush); stroke: var(--bordeaux); stroke-width: 3; }
-.formation-me { display: flex; align-items: center; gap: .6rem; font-family: var(--f-ui); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 235, 225, .75); }
-.formation-me i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--blush); box-shadow: 0 0 0 2px var(--bordeaux), 0 0 0 3px var(--blush); }
-.gs .formation-scene { height: 420svh; }
-.gs .formation-sticky { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding-block: 0; }
-
 /* ---------- Story-Handy ---------- */
 .story-scene { position: relative; background: var(--cream); }
 .story-sticky { position: relative; padding-block: clamp(4rem, 8vw, 6rem); }

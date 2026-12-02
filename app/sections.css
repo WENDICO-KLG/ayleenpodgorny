@@ -145,15 +145,6 @@
 .sp .flow-more { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; font-family: var(--f-ui); font-size: .6rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--bordeaux); }
 .sp .film-frame { border-radius: .35rem; }
 
-/* ---------- Eiskunstlauf ---------- */
-.sp .graphic-card { border-radius: var(--r-card); margin-top: clamp(2rem, 4vw, 3rem); }
-@media (min-width: 800px) { .sp .graphic-card--wide { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 2rem; } .sp .graphic-card--wide .week { margin: 0; padding: 0; } }
-.sp .week span { border-radius: .5rem; }
-.gs .sp .formation-scene { height: 320svh; }
-.sp .hgallery-item figcaption { margin-top: .7rem; }
-.sp .ghost { padding-block: clamp(6rem, 12vw, 10rem); }
-.sp .ghost .mix { max-width: 13em; }
-
 /* ---------- Social Media ---------- */
 .gs .sp .story-scene { height: 330svh; }
 .sp .story-steps li { border-radius: .9rem; }
@@ -208,8 +199,6 @@
   .ph-frame img, .sr2-media img, .sr2-words span { will-change: auto; }
 }
 .sp .tab--static { position: relative; top: 0; min-height: 0; }
-.sp .ice-traces { opacity: .14; }
-.sp .panel--traces .facts, .sp .panel--traces .sp-head { position: relative; }
 @media (max-width: 699px) {
   .sr2-words { flex-direction: column; align-items: stretch; gap: .1em; font-size: clamp(3rem, 16vw, 5rem); }
   .sr2-words span:last-child { align-self: flex-end; }

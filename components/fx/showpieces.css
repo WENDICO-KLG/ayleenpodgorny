@@ -1,7 +1,7 @@
 /* =====================================================================
    Schaustücke (2026-11-29): zusätzliche, ruhige Effekt-Sektionen.
    .sig Unterschrift zeichnet sich (Home)     .kt  Kontur-Laufband (Home)
-   .spot Lichtkegel über Foto (Model)         .kb  Ken-Burns-Foto (Eiskunstlauf)
+   .spot Lichtkegel über Foto (Model)
    .wr  Wort-Walze (Portfolio)                .tm  Foto im Wort (Lehre)
    .mb  Magnetischer Stempel (Kontakt)
    Alles nur transform/opacity; Endzustand ohne JS bzw. bei reduzierter Bewegung.
@@ -43,17 +43,6 @@
 .gs .spot-inner { position: absolute; left: 0; top: 0; will-change: transform; }
 .gs .spot-frame { cursor: none; }
 @media (hover: none) { .gs .spot-frame { cursor: auto; } }
-
-/* ---------- .kb · Ken-Burns-Foto ---------- */
-.kb { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; background: var(--night); }
-.kb-media { position: absolute; inset: 0; }
-.kb-media img { position: absolute; inset: -9% 0; width: 100%; height: 118%; object-fit: cover; }
-.kb-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 11, 12, .15) 30%, rgba(20, 11, 12, .82)); }
-.gs .kb-media { animation: kb-zoom 22s var(--ease-io) infinite alternate; will-change: transform; }
-@keyframes kb-zoom { from { transform: scale(1.02); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
-.kb-text { position: relative; z-index: 1; padding-block: clamp(3rem, 8vw, 6rem); }
-.kb-line { font-family: var(--f-serif); color: var(--cream); font-size: clamp(2.6rem, 8vw, 7rem); line-height: .92; letter-spacing: -.02em; text-transform: uppercase; margin-top: .75rem; }
-.kb-line em { text-transform: none; font-style: italic; color: var(--blush); }
 
 /* ---------- .wr · Wort-Walze ---------- */
 .wr { position: relative; }

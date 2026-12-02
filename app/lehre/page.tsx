@@ -21,7 +21,7 @@ export default function LehrePage() {
   return (
     <Page id="lehre">
       <JsonLd data={pageJsonLd({ name: "Lehre", path: "/lehre/", description: DESC, extra: [{ "@type": "EducationalOccupationalCredential", name: "Mediamatikerin EFZ (in Ausbildung)", credentialCategory: "Berufliche Grundbildung EFZ", about: { "@id": `${SITE_URL}/#person` } }] })} />
-      <PageHero index="04" kicker="Lehre · 1. Lehrjahr" title="Meine *Lehre*" lead="Seit 2026 bin ich in der Lehre als Mediamatikerin, aktuell im 1. Lehrjahr. Der Abschluss ist voraussichtlich 2030." img={IMG.praesentation} alt="Ayleen präsentiert am Rednerpult vor einer Leinwand" />
+      <PageHero index="03" kicker="Lehre · 1. Lehrjahr" title="Meine *Lehre*" lead="Seit 2026 bin ich in der Lehre als Mediamatikerin, aktuell im 1. Lehrjahr. Der Abschluss ist voraussichtlich 2030." img={IMG.praesentation} alt="Ayleen präsentiert am Rednerpult vor einer Leinwand" />
 
       {/* Meine Lehre */}
       <section className="panel section">

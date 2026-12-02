@@ -45,7 +45,7 @@ export default function KontaktPage() {
       </section>
 
       {/* Schaustück: magnetischer Stempel mit Schriftring */}
-      <MagneticBadge ring="Ayleen Podgorny · Zürich · Model · Eiskunstlauf" href={LINKEDIN} label="Ayleen Podgorny auf LinkedIn (öffnet in neuem Tab)" caption="Zürich, Schweiz" />
+      <MagneticBadge ring="Ayleen Podgorny · Zürich · Model · Mediamatik" href={LINKEDIN} label="Ayleen Podgorny auf LinkedIn (öffnet in neuem Tab)" caption="Zürich, Schweiz" />
     </Page>
   );
 }

@@ -3,7 +3,7 @@ import { NAV, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-// Genau die sechs Seiten: Start + Navigation (Model, Eiskunstlauf, Portfolio, Lehre, Kontakt)
+// Genau die fünf Seiten: Start + Navigation (Model, Portfolio, Lehre, Kontakt)
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [

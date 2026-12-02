@@ -37,28 +37,3 @@ export function Wave({ seed = 1, bars = 42 }: { seed?: number; bars?: number }) 
     </div>
   );
 }
-
-// Kufenspuren auf dem Eis: Wellen mit Schlaufen (Trochoide mit wechselnder Schlaufengrösse),
-// zeichnen sich beim Scrollen (data-draw).
-function trace(seed: number, w: number, h: number) {
-  const pts: string[] = [];
-  const steps = 260;
-  const loops = 7 + seed;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const th = t * loops * Math.PI * 2;
-    const b = 26 * (0.25 + 0.95 * Math.sin(Math.PI * (t * (1.6 + seed * 0.3) + seed * 0.4)) ** 2);
-    const x = t * w - b * Math.sin(th) * 0.9;
-    const y = h / 2 + Math.sin(t * Math.PI * (2 + seed * 0.5) + seed) * h * 0.28 - b * Math.cos(th) * 0.8;
-    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
-  }
-  return `M${pts.join("L")}`;
-}
-
-export function IceTraces({ className = "" }: { className?: string }) {
-  return (
-    <svg className={`ice-traces ${className}`.trim()} viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-draw="long">
-      {[0, 1, 2].map((s) => <path key={s} d={trace(s, 1200, 400)} fill="none" stroke="currentColor" strokeWidth={s === 0 ? 2 : 1.2} />)}
-    </svg>
-  );
-}

@@ -71,7 +71,7 @@ export default function HeroHome() {
               <span key={i} className="hero-ch" style={{ "--i": i } as React.CSSProperties}>{c}</span>
             ))}
           </span>
-          <span className="visually-hidden">Ayleen Podgorny – Mediamatikerin, Head of Social Media, Eiskunstläuferin und Model aus Zürich</span>
+          <span className="visually-hidden">Ayleen Podgorny – Mediamatikerin, Head of Social Media und Model aus Zürich</span>
         </h1>
 
         <div className="hero-layer hero-layer--cut" aria-hidden="true">
@@ -92,7 +92,7 @@ export default function HeroHome() {
       <div className="hero-badge" aria-hidden="true">
         <svg className="hero-badge-ring" viewBox="0 0 100 100">
           <defs><path id="hero-badge-circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
-          <text><textPath href="#hero-badge-circle">Mediamatik · Social Media · Eis · Model · </textPath></text>
+          <text><textPath href="#hero-badge-circle">Mediamatik · Social Media · Model · Zürich · </textPath></text>
         </svg>
         <img src={BRAND.monogrammWeiss} alt="" width="45" height="48" />
       </div>

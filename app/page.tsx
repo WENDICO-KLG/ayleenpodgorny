@@ -18,8 +18,7 @@ const set = (n: string) => W[n].widths.map((w) => `/img/${n}-${w}.webp ${w}w`).j
 
 // Teaser der Unterseiten (Kartendeck). Kontakt folgt am Ende als eigenes Band.
 const ROLES: Role[] = [
-  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Eiskunstlauf.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
-  { href: "/eiskunstlauf/", title: "Eiskunstlauf", org: "Team Starlight Switzerland", text: "Synchronized Skating im Schweizer Nachwuchskader, 4–5 Trainings pro Woche.", img: IMG.eisJubel, alt: "Skaterinnen jubeln mit Medaillen" },
+  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
   { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
   { href: "/lehre/", title: "Lehre", org: "1. Lehrjahr · Abschluss 2030", text: "Lehre als Mediamatikerin EFZ, Abschluss voraussichtlich 2030.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
 ];
@@ -51,14 +50,14 @@ export default function HomePage() {
         <div className="container">
           <figure className="polaroid" data-speed="-0.12"><Img name={IMG.nachtSwLachend} alt="Ayleen lacht, Schwarz-Weiss" sizes="180px" /><figcaption>Zürich</figcaption></figure>
           <span className="script" data-sign>Hey, ich bin Ayleen</span>
-          <Serif text="Mediamatik, Social Media, *Eis* und Kamera" />
+          <Serif text="Mediamatik, Social Media und *Kamera*" />
           <div className="intro-grid">
             <figure className="photo photo--45 reveal-img"><Img name={IMG.nachtFarbig} alt="Ayleen abends unter einer Strassenlaterne in Zürich" sizes="(max-width: 900px) 100vw, 40vw" /></figure>
             <div>
               <div className="intro-text">
-                <R><p className="mono-caps">Mit drei stand ich zum ersten Mal auf dem Eis. Mit zwölf vor der Kamera.</p></R>
+                <R><p className="mono-caps">Mit zwölf stand ich zum ersten Mal vor der Kamera.</p></R>
                 <R delay={0.1}>
-                  <p>Heute bin ich im 1. Lehrjahr als Mediamatikerin und verantworte Social Media bei Wendico. Daneben trainiere ich vier- bis fünfmal pro Woche im Schweizer Nachwuchskader.</p>
+                  <p>Heute bin ich im 1. Lehrjahr als Mediamatikerin und verantworte Social Media bei Wendico.</p>
                   <p style={{ marginTop: "1.5rem" }}><Link href="/lehre/" className="btn">Zur Lehre</Link></p>
                 </R>
               </div>
@@ -75,7 +74,7 @@ export default function HomePage() {
       <section className="statement dark section with-ghost">
         <div className="container">
           <span className="kicker">Wofür ich stehe</span>
-          <div data-words><Mix text="Ich verbinde *Disziplin* vom Eis mit *Kreativität* vor und hinter der Kamera." /></div>
+          <div data-words><Mix text="Ich bringe *Kreativität* vor und hinter die *Kamera*." /></div>
           <R><Link href="/model/" className="btn-rect">Model-Portfolio <ArrowRight /></Link></R>
           <div className="edit-row">
             {EDIT.map((e, i) => (
@@ -92,27 +91,25 @@ export default function HomePage() {
       </section>
 
       {/* Bild öffnet sich, Zeilen fahren herein */}
-      <ZoomLines img={IMG.eisFormation} kicker="Vier Rollen, eine Haltung" lines={["Mediamatik.", "Social Media.", "Eiskunstlauf.", "Model."]} />
+      <ZoomLines img={IMG.studioLiegend} kicker="Drei Rollen, eine Haltung" lines={["Mediamatik.", "Social Media.", "Model."]} />
 
       {/* Schaustück: Kontur-Laufband der vier Bereiche */}
-      <KeywordTicker words={["Model", "Eiskunstlauf", "Portfolio", "Lehre"]} />
+      <KeywordTicker words={["Model", "Portfolio", "Lehre", "Kontakt"]} />
 
       {/* Kurz in Zahlen (aus dem früheren Kurzprofil) */}
       <div className="sp sp--home">
         <section className="section--tight dark dark--wine numbers" aria-label="In Zahlen">
           <div className="container">
             <Facts items={[
-              { value: "3", label: "Jahre alt beim ersten Mal auf dem Eis" },
               { value: "12", label: "Jahre alt bei Filmkids" },
               { value: "2026", label: "Start der Lehre als Mediamatikerin" },
-              { value: "4–5", label: "Trainings pro Woche" },
             ]} />
           </div>
         </section>
       </div>
 
       {/* Schaustück: Unterschrift zeichnet sich */}
-      <SignatureDraw caption="Mediamatik, Social Media, Eis und Kamera" />
+      <SignatureDraw caption="Mediamatik, Social Media und Kamera" />
 
       <CtaBand text="Für Shootings, Social Media, Workshops und Kooperationen." />
     </>

@@ -18,13 +18,13 @@ const script = localFont({ src: "./fonts/mrs-saint-delafield-400.woff2", weight:
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} – Mediamatikerin, Social Media, Eiskunstlauf & Model aus Zürich`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} – Mediamatikerin, Social Media & Model aus Zürich`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: "Wendico",
-  keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Head of Social Media", "Wendico", "Model Zürich", "Synchronized Skating", "Team Starlight Switzerland", "Eiskunstlauf Schweiz", "Mediamatik Lehre", "Portfolio", "SRF Kids Reporterin"],
+  keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Head of Social Media", "Wendico", "Model Zürich", "Mediamatik Lehre", "Portfolio", "SRF Kids Reporterin"],
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.png", apple: "/apple-icon.png" },
   openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("studio-quer", 1080), width: 1080, height: 720, alt: "Ayleen Podgorny" }] },
@@ -63,9 +63,8 @@ const jsonLd = {
       worksFor: [
         { "@type": "Organization", name: "Wendico", url: WENDICO },
       ],
-      memberOf: { "@type": "SportsTeam", name: "Team Starlight Switzerland", sport: "Synchronized Skating" },
       alumniOf: [{ "@type": "Organization", name: "Filmkids" }],
-      knowsAbout: ["Mediamatik", "Social Media", "Content Creation", "Fotografie", "Video", "Präsentation", "Podcast", "Synchronized Skating", "Modeln"],
+      knowsAbout: ["Mediamatik", "Social Media", "Content Creation", "Fotografie", "Video", "Präsentation", "Podcast", "Modeln"],
       knowsLanguage: "de",
       sameAs: [LINKEDIN],
     },

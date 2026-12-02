@@ -10,7 +10,7 @@ import Spotlight from "@/components/fx/Spotlight";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, type ImgName } from "@/lib/site";
 
-const DESC = "Ayleen Podgorny, Model aus Zürich: Editorial-, Kampagnen-, Beauty- und Content-Shootings. Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids, Haltung aus dem Eiskunstlauf.";
+const DESC = "Ayleen Podgorny, Model aus Zürich: Editorial-, Kampagnen-, Beauty- und Content-Shootings. Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids.";
 export const metadata = pageMeta({ title: "Model aus Zürich", description: DESC, path: "/model/", image: IMG.studioSwSitzend });
 
 const GALLERY: { img: ImgName; alt: string; caption: string }[] = [
@@ -43,15 +43,15 @@ const FRAMES: { img: ImgName; alt: string; label: string }[] = [
 ];
 
 const NEXT: { href: string; label: string; title: string; img: ImgName }[] = [
-  { href: "/eiskunstlauf/", label: "Haltung vom Eis", title: "Eiskunstlauf", img: IMG.eisJubel },
   { href: "/portfolio/", label: "Arbeiten", title: "Portfolio", img: IMG.workshop },
+  { href: "/lehre/", label: "Mediamatik", title: "Lehre", img: IMG.praesentation },
 ];
 
 export default function ModelPage() {
   return (
     <Page id="model">
       <JsonLd data={pageJsonLd({ name: "Model", path: "/model/", description: DESC })} />
-      <PageHero index="01" kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" lead="Ausdruck aus der Filmkids-Ausbildung, Haltung aus dem Eiskunstlauf." img={IMG.studioSwSitzend} alt="Schwarz-Weiss-Studioportrait: Ayleen sitzt und lächelt in die Kamera" />
+      <PageHero index="01" kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" lead="Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids." img={IMG.studioSwSitzend} alt="Schwarz-Weiss-Studioportrait: Ayleen sitzt und lächelt in die Kamera" />
 
       <section className="panel section">
         <div className="container split split--wl split--center">
@@ -74,7 +74,7 @@ export default function ModelPage() {
       </section>
 
       {/* Zwei Stärken, ein Bild */}
-      <SplitReveal left="Ausdruck" right="Haltung" img={IMG.studioQuer} alt="Studio-Portrait im Querformat: Ayleen blickt zur Seite" caption="Ausdruck aus der Filmausbildung, Haltung vom Eis" />
+      <SplitReveal left="Ausdruck" right="Haltung" img={IMG.studioQuer} alt="Studio-Portrait im Querformat: Ayleen blickt zur Seite" caption="Ausdruck aus der Filmausbildung, Haltung vor der Kamera" />
 
       {/* Schaustück: Lichtkegel über einem Studio-Foto */}
       <Spotlight img={IMG.studioSeitlich} alt="Studio-Portrait: Ayleen im weissen Shirt lacht zur Seite" kicker="Model aus Zürich" line="Editorial, Kampagne, Beauty und Content." />

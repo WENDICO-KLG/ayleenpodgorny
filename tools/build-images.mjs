@@ -54,16 +54,6 @@ export const PHOTOS = [
   [`${O}/03-medien-arbeit/jimdo-21-srf-kids-schreibend.png`, "srf"],
   [`${O}/03-medien-arbeit/jimdo-11-srf-kids-treppe-gruppe.png`, "srf-gruppe"],
   [`${O}/03-medien-arbeit/jimdo-12-srf-kids-gespraechsrunde.png`, "srf-runde"],
-  // Eiskunstlauf
-  [`${O}/04-eiskunstlauf/jimdo-15-zwei-laeuferinnen-medaillen.jpg`, "eis-jubel"],
-  [`${O}/04-eiskunstlauf/jimdo-19-vier-laeuferinnen.jpg`, "eis-vier"],
-  [`${O}/04-eiskunstlauf/jimdo-20-laeuferinnen-in-bewegung.jpg`, "eis-bewegung"],
-  [`${O}/04-eiskunstlauf/jimdo-13-team-auf-eis-sw.jpg`, "eis-formation"],
-  [`${O}/04-eiskunstlauf/jimdo-18-team-auf-eis.jpg`, "eis-team"],
-  [`${O}/04-eiskunstlauf/jimdo-16-team-hinter-bande.jpg`, "eis-bande"],
-  [`${O}/04-eiskunstlauf/jimdo-17-pokal-medaillen.jpg`, "eis-pokal"],
-  [`${O}/04-eiskunstlauf/jimdo-06-medaillen-haende.jpg`, "eis-medaillen"],
-  [`${O}/04-eiskunstlauf/jimdo-14-team-kathedrale.jpg`, "eis-reise"],
   // Eigene Grafiken (von Ayleen gestaltet)
   [`${O}/05-grafiken/jimdo-09-make-it-click-workshop.png`, "make-it-click", { flatten: true }],
   [`${O}/05-grafiken/jimdo-08-visitenkarte-monogramm.png`, "visitenkarte", { flatten: true }],

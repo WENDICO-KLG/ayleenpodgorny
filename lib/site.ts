@@ -4,7 +4,7 @@ import images from "./images.json";
 export const SITE_NAME = "Ayleen Podgorny";
 export const SITE_URL = "https://ayleenpodgorny.ch"; // vor dem Livegang anpassen
 export const SITE_DESCRIPTION =
-  "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung, Head of Social Media bei Wendico, Synchronized Skaterin im Team Starlight Switzerland und Model.";
+  "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung, Head of Social Media bei Wendico und Model.";
 
 // Optional: persönliche E-Mail. Leer = Kontaktseite zeigt nur LinkedIn und Wendico.
 export const CONTACT_EMAIL = "";
@@ -16,7 +16,6 @@ export const WENDICO_KONTAKT = "https://wendico.ch/kontakt";
 // Kontakt steht zuletzt und wird im Header als Button gezeigt (nicht doppelt in der Linkliste).
 export const NAV = [
   { href: "/model/", label: "Model" },
-  { href: "/eiskunstlauf/", label: "Eiskunstlauf" },
   { href: "/portfolio/", label: "Portfolio" },
   { href: "/lehre/", label: "Lehre" },
   { href: "/kontakt/", label: "Kontakt" },
@@ -73,16 +72,6 @@ export const IMG = {
   srf: "srf",
   srfGruppe: "srf-gruppe",
   srfRunde: "srf-runde",
-  // Eiskunstlauf
-  eisJubel: "eis-jubel",
-  eisVier: "eis-vier",
-  eisBewegung: "eis-bewegung",
-  eisFormation: "eis-formation",
-  eisTeam: "eis-team",
-  eisBande: "eis-bande",
-  eisPokal: "eis-pokal",
-  eisMedaillen: "eis-medaillen",
-  eisReise: "eis-reise",
   // Eigene Grafiken
   makeItClick: "make-it-click",
   visitenkarte: "visitenkarte",
@@ -133,12 +122,6 @@ export const FOCUS: Partial<Record<ImgName, string>> = {
   praesentation: "50% 38%",
   workshop: "62% 28%",
   srf: "55% 35%",
-  "eis-jubel": "55% 48%",
-  "eis-vier": "50% 30%",
-  "eis-bewegung": "50% 40%",
-  "eis-formation": "50% 45%",
-  "eis-team": "50% 55%",
-  "eis-reise": "30% 72%",
 };
 
 // Angezeigte Breite des Hero-Freistellers (für srcset und Preload)

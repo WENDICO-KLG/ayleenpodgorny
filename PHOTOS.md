@@ -65,15 +65,6 @@ Geprüft: Freisteller über Hintergrund gelegt, mittlere Abweichung im Personenb
 | `srf` | srf | 03-medien-arbeit/jimdo-21-srf-kids-schreibend.png | SRF-Kids-Studio (639 px) | SRF Kids |
 | `srfGruppe` | srf-gruppe | 03-medien-arbeit/jimdo-11-srf-kids-treppe-gruppe.png | SRF Kids, Gruppe auf Treppe | SRF Kids (Medien) |
 | `srfRunde` | srf-runde | 03-medien-arbeit/jimdo-12-srf-kids-gespraechsrunde.png | SRF Kids Gesprächsrunde | SRF Kids (Medien) |
-| `eisJubel` | eis-jubel | 04-eiskunstlauf/jimdo-15-zwei-laeuferinnen-medaillen.jpg | zwei Läuferinnen mit Medaillen | Eiskunstlauf-PageHero |
-| `eisVier` | eis-vier | 04-eiskunstlauf/jimdo-19-vier-laeuferinnen.jpg | vier Läuferinnen | Eiskunstlauf, Timeline |
-| `eisBewegung` | eis-bewegung | 04-eiskunstlauf/jimdo-20-laeuferinnen-in-bewegung.jpg | Kür in Bewegung | Eiskunstlauf-Galerie |
-| `eisFormation` | eis-formation | 04-eiskunstlauf/jimdo-13-team-auf-eis-sw.jpg | Team SW | ZoomLines, Ghost-BG |
-| `eisTeam` | eis-team | 04-eiskunstlauf/jimdo-18-team-auf-eis.jpg | Team in Kostümen | Eiskunstlauf-Galerie |
-| `eisBande` | eis-bande | 04-eiskunstlauf/jimdo-16-team-hinter-bande.jpg | Team auf Podest | Eiskunstlauf (neu) |
-| `eisPokal` | eis-pokal | 04-eiskunstlauf/jimdo-17-pokal-medaillen.jpg | Pokal | Eiskunstlauf-Galerie |
-| `eisMedaillen` | eis-medaillen | 04-eiskunstlauf/jimdo-06-medaillen-haende.jpg | Hände mit Medaillen | Eiskunstlauf-Galerie |
-| `eisReise` | eis-reise | 04-eiskunstlauf/jimdo-14-team-kathedrale.jpg | Team in Kathedrale | Eiskunstlauf-Galerie |
 | `makeItClick` | make-it-click | 05-grafiken/jimdo-09-make-it-click-workshop.png | eigene Grafik | Portfolio |
 | `visitenkarte` | visitenkarte | 05-grafiken/jimdo-08-visitenkarte-monogramm.png | eigene Visitenkarte | Portfolio |
 | `bingo` | bingo | 05-grafiken/jimdo-10-kennenlern-bingo-swisscom.png | eigene Spielkarte | Portfolio |

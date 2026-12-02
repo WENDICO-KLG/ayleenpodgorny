@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 // Entfernte Seiten → neues Ziel (301, dauerhaft). Bitte synchron halten mit public/_redirects
 // (Netlify wendet die Datei schon am CDN an, Next.js diese Liste im Server-Handler).
 const LEGACY_REDIRECTS: [from: string, to: string][] = [
-  ["/leistungssport", "/eiskunstlauf/"],
+  ["/leistungssport", "/"],
+  ["/eiskunstlauf", "/"],
   ["/ueber-mich", "/"],
   ["/social-media", "/portfolio/"],
   ["/srf-kids", "/portfolio/"],
@@ -21,6 +22,8 @@ const nextConfig: NextConfig = {
     return LEGACY_REDIRECTS.flatMap(([from, to]) => [
       { source: from, destination: to, statusCode: 301 as const },
       { source: `${from}/`, destination: to, statusCode: 301 as const },
+      // Unterseiten entfernter Seiten (z. B. /eiskunstlauf/irgendwas/) ebenfalls umleiten
+      { source: `${from}/:path+`, destination: to, statusCode: 301 as const },
     ]);
   },
 };
