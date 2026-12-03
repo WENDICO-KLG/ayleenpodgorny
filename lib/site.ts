@@ -3,6 +3,12 @@ import images from "./images.json";
 
 export const SITE_NAME = "Ayleen Podgorny";
 export const SITE_URL = "https://ayleenpodgorny.ch"; // vor dem Livegang anpassen
+
+// Indexierung nur auf Production. DEPLOY_CONTEXT = Netlify-Variable CONTEXT, beim Build über next.config.ts (env)
+// eingesetzt: "production" | "deploy-preview" | "branch-deploy" | "dev" | "" (lokaler Build).
+// Fail safe: jeder andere/unbekannte Kontext (Previews, Branch- und Alias-Deploys, lokal) = noindex.
+export const DEPLOY_CONTEXT = process.env.DEPLOY_CONTEXT ?? "";
+export const IS_PRODUCTION = DEPLOY_CONTEXT === "production";
 export const SITE_DESCRIPTION =
   "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung, Head of Social Media bei Wendico und Model.";
 

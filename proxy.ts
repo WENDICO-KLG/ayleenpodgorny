@@ -4,6 +4,21 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC_CONTEXTS = new Set(["deploy-preview", "branch-deploy", "dev"]);
 const challenge = 'Basic realm="Ayleen Podgorny", charset="UTF-8"';
 
+// SEO: nur Production darf indexiert werden (DEPLOY_CONTEXT wird beim Build eingesetzt, unbekannt = noindex).
+// Zusätzlich gelten Netlify-Preview-, Branch- und Alias-Hosts (<name>--<site>.netlify.app) immer als noindex,
+// auch falls dort versehentlich mit CONTEXT=production gebaut wurde.
+const IS_PRODUCTION = process.env.DEPLOY_CONTEXT === "production";
+const PREVIEW_HOST = /--[^.]+\.netlify\.app$/i;
+
+function pass(request: NextRequest) {
+  const response = NextResponse.next();
+  const host = request.headers.get("host") ?? "";
+  if (!IS_PRODUCTION || PREVIEW_HOST.test(host.split(":")[0])) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
+}
+
 function unauthorized() {
   return new Response("Authentifizierung erforderlich.", {
     status: 401,
@@ -28,7 +43,7 @@ export function proxy(request: NextRequest) {
     // Preview deploys (deploy-preview / branch-deploy) have no credentials set on
     // purpose, so they are public. Production (or an unknown context) still fails closed.
     if (PUBLIC_CONTEXTS.has(process.env.DEPLOY_CONTEXT ?? "")) {
-      return NextResponse.next();
+      return pass(request);
     }
     return new Response("Site-Zugangsdaten sind nicht konfiguriert.", {
       status: 503,
@@ -57,5 +72,5 @@ export function proxy(request: NextRequest) {
     return unauthorized();
   }
 
-  return NextResponse.next();
+  return pass(request);
 }

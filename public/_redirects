@@ -1,14 +1,20 @@
-# Entfernte Seiten → neues Ziel (301). Synchron halten mit next.config.ts (redirects).
+# Entfernte Seiten → neues Ziel (301), je ohne/mit Schrägstrich und mit Unterseiten (/*).
+# Synchron halten mit next.config.ts (LEGACY_REDIRECTS).
 /leistungssport    /               301!
 /leistungssport/   /               301!
+/leistungssport/*  /               301!
 /eiskunstlauf      /               301!
 /eiskunstlauf/     /               301!
 /eiskunstlauf/*    /               301!
 /ueber-mich        /               301!
 /ueber-mich/       /               301!
+/ueber-mich/*      /               301!
 /social-media      /portfolio/     301!
 /social-media/     /portfolio/     301!
+/social-media/*    /portfolio/     301!
 /srf-kids          /portfolio/     301!
 /srf-kids/         /portfolio/     301!
+/srf-kids/*        /portfolio/     301!
 /filmkids          /model/         301!
 /filmkids/         /model/         301!
+/filmkids/*        /model/         301!
