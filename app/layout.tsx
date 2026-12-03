@@ -8,6 +8,7 @@ import Motion from "@/components/fx/Motion";
 import PageTransition from "@/components/fx/PageTransition";
 import RevealObserver from "@/components/fx/RevealObserver";
 import SmoothScroll from "@/components/fx/SmoothScroll";
+import { OG_IMAGE, ROBOTS } from "@/lib/seo";
 import { LINKEDIN, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WENDICO, absUrl, imgUrl } from "@/lib/site";
 
 // Schriften liegen im Projekt (app/fonts, lateinische Subsets aus Google Fonts, OFL):
@@ -16,24 +17,33 @@ const serif = localFont({ src: [{ path: "./fonts/instrument-serif-400.woff2", we
 const ui = localFont({ src: "./fonts/inter-variable.woff2", weight: "100 900", variable: "--nf-ui", display: "swap", fallback: ["system-ui", "sans-serif"] });
 const script = localFont({ src: "./fonts/mrs-saint-delafield-400.woff2", weight: "400", variable: "--nf-script", display: "swap", preload: false, fallback: ["cursive"] });
 
+// Startseite + Vorgaben für alle Seiten. Unterseiten überschreiben über pageMeta() (lib/seo.tsx).
+const HOME_TITLE = `${SITE_NAME} – Mediamatikerin, Social Media & Model`;
+const HOME_DESC = "Ayleen Podgorny aus Zürich: Mediamatikerin in Ausbildung, Head of Social Media bei Wendico und Model für Editorial, Kampagne, Beauty und Content.";
+const HOME_URL = absUrl("/");
+const HOME_OG = { url: absUrl(OG_IMAGE["/"]), width: 1200, height: 630, alt: "Ayleen Podgorny, Studio-Portrait im weissen Shirt", type: "image/jpeg" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} – Mediamatikerin, Social Media & Model aus Zürich`, template: `%s | ${SITE_NAME}` },
-  description: SITE_DESCRIPTION,
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HOME_DESC,
   applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  authors: [{ name: SITE_NAME, url: HOME_URL }],
   creator: SITE_NAME,
   publisher: "Wendico",
-  keywords: ["Ayleen Podgorny", "Mediamatikerin Zürich", "Head of Social Media", "Wendico", "Model Zürich", "Mediamatik Lehre", "Portfolio", "SRF Kids Reporterin"],
-  alternates: { canonical: "/" },
-  icons: { icon: "/favicon.png", apple: "/apple-icon.png" },
-  openGraph: { type: "profile", locale: "de_CH", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, images: [{ url: imgUrl("studio-quer", 1080), width: 1080, height: 720, alt: "Ayleen Podgorny" }] },
-  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [imgUrl("studio-quer", 1080)] },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-  other: { "geo.region": "CH-ZH", "geo.placename": "Zürich", "geo.position": "47.3769;8.5417", ICBM: "47.3769, 8.5417", "content-language": "de-CH" },
+  alternates: { canonical: HOME_URL, languages: { "de-CH": HOME_URL, "x-default": HOME_URL } },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.png", type: "image/png", sizes: "64x64" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+  },
+  openGraph: { type: "profile", firstName: "Ayleen", lastName: "Podgorny", locale: "de_CH", url: HOME_URL, siteName: SITE_NAME, title: HOME_TITLE, description: HOME_DESC, images: [HOME_OG] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESC, images: [{ url: HOME_OG.url, alt: HOME_OG.alt }] },
+  robots: ROBOTS,
+  formatDetection: { telephone: false, email: false, address: false },
+  other: { "geo.region": "CH-ZH", "geo.placename": "Zürich", "geo.position": "47.3769;8.5417", ICBM: "47.3769, 8.5417" },
 };
 
-export const viewport: Viewport = { themeColor: "#6b1424", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#6b1424", colorScheme: "light", width: "device-width", initialScale: 1 };
 
 // Strukturierte Daten (für Suchmaschinen und KI-Antwortmaschinen)
 const jsonLd = {

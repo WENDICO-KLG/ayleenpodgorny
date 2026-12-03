@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { Page } from "@/components/Blocks";
 import { Serif } from "@/components/Type";
+import type { Metadata } from "next";
 import { NAV } from "@/lib/site";
+
+// HTTP 404 (Next.js setzt den Status vor dem Streaming), nie indexieren, kein Canonical auf die Startseite
+export const metadata: Metadata = {
+  title: "Seite nicht gefunden",
+  description: "Diese Seite gibt es nicht (mehr). Weiter zur Startseite oder zu Model, Portfolio, Lehre und Kontakt von Ayleen Podgorny.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+  openGraph: null,
+};
 
 export default function NotFound() {
   return (
