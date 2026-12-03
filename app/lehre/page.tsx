@@ -1,10 +1,13 @@
-import { CtaBand, Head, Page, PageHero } from "@/components/Blocks";
+import Link from "next/link";
+import { CtaBand, Head, NextPages, Page, PageHero } from "@/components/Blocks";
+import Faq from "@/components/Faq";
+import { FAQ_LEHRE } from "@/lib/faq";
 import IndexRows from "@/components/fx/IndexRows";
 import TextMask from "@/components/fx/TextMask";
 import { Mix, R } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { ID } from "@/lib/schema";
-import { IMG } from "@/lib/site";
+import { IMG, type ImgName } from "@/lib/site";
 import "./lehre.css";
 
 const DESC = "Ayleen Podgorny ist im 1. Lehrjahr als Mediamatikerin EFZ. Lehrbeginn 2026, Abschluss voraussichtlich 2030.";
@@ -18,11 +21,16 @@ const FIELDS = [
   { title: "Projekte", text: "Planen, organisieren und präsentieren." },
 ];
 
+const NEXT: { href: string; label: string; title: string; img: ImgName }[] = [
+  { href: "/portfolio/", label: "Projekte aus der Lehre", title: "Portfolio", img: IMG.workshop },
+  { href: "/model/", label: "Vor der Kamera", title: "Model", img: IMG.studioSwSitzend },
+];
+
 export default function LehrePage() {
   return (
     <Page id="lehre">
-      <JsonLd data={pageJsonLd({ name: "Lehre", path: "/lehre/", description: DESC, image: { name: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult vor einer Leinwand" }, about: [ID.programm] })} />
-      <PageHero index="03" kicker="Lehre · 1. Lehrjahr" title="Meine *Lehre*" lead="Seit 2026 bin ich in der Lehre als Mediamatikerin, aktuell im 1. Lehrjahr. Der Abschluss ist voraussichtlich 2030." img={IMG.praesentation} alt="Ayleen präsentiert am Rednerpult vor einer Leinwand" />
+      <JsonLd data={pageJsonLd({ name: "Lehre", path: "/lehre/", description: DESC, image: { name: IMG.praesentation, alt: "Ayleen Podgorny präsentiert am Rednerpult vor einer Leinwand" }, about: [ID.programm] })} />
+      <PageHero index="03" kicker="Lehre · 1. Lehrjahr" title="Meine *Lehre*" lead="Ich bin Ayleen Podgorny und seit 2026 in der Lehre als Mediamatikerin EFZ, aktuell im 1. Lehrjahr. Der Abschluss ist voraussichtlich 2030." img={IMG.praesentation} alt="Ayleen Podgorny präsentiert am Rednerpult vor einer Leinwand" />
 
       {/* Meine Lehre */}
       <section className="panel section">
@@ -31,6 +39,7 @@ export default function LehrePage() {
             <R><span className="kicker">Meine Lehre</span></R>
             <R><Mix text="Fotografieren, Filmen und *Präsentieren*, jetzt als Beruf." /></R>
             <R><p className="lead" style={{ margin: "1.25rem 0 0" }}>Schon als Kind habe ich gerne fotografiert, gefilmt und präsentiert. 2026 habe ich meine Lehre als Mediamatikerin begonnen.</p></R>
+            <R><p style={{ margin: "1.25rem 0 0", maxWidth: "36rem" }}>Projekte aus der Lehre stehen im Portfolio: der Workshop <Link href="/portfolio/#make-it-click">«Make it Click!»</Link>, der <Link href="/portfolio/#flyer">Workshop-Flyer</Link>, die <Link href="/portfolio/#visitenkarte">Visitenkarte mit Logo</Link> und das <Link href="/portfolio/#bingo">Kennenlern-Bingo</Link>.</p></R>
           </div>
           <R as="dl" className="sedcard" delay={0.1}>
             <div><dt>Beruf</dt><dd>Mediamatikerin EFZ, in Ausbildung</dd></div>
@@ -51,6 +60,10 @@ export default function LehrePage() {
           <IndexRows items={FIELDS} />
         </div>
       </section>
+
+      <Faq id="faq-lehre" path="/lehre/" items={FAQ_LEHRE} title="Fragen zur *Mediamatik*" className="bg-ivory" />
+
+      <NextPages items={NEXT} />
 
       <CtaBand title="Fragen zur *Lehre?*" text="Schreib mir, ich erzähle gerne mehr." />
     </Page>

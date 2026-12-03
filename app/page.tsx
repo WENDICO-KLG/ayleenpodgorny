@@ -9,6 +9,8 @@ import RoleDeck, { type Role } from "@/components/fx/RoleDeck";
 import ZoomLines from "@/components/fx/ZoomLines";
 import KeywordTicker from "@/components/fx/KeywordTicker";
 import SignatureDraw from "@/components/fx/SignatureDraw";
+import Faq from "@/components/Faq";
+import { FAQ_HOME } from "@/lib/faq";
 import { JsonLd, pageJsonLd } from "@/lib/seo";
 import images from "@/lib/images.json";
 import { IMG, SITE_DESCRIPTION, type ImgName } from "@/lib/site";
@@ -18,9 +20,9 @@ const set = (n: string) => W[n].widths.map((w) => `/img/${n}-${w}.webp ${w}w`).j
 
 // Teaser der Unterseiten (Kartendeck). Kontakt folgt am Ende als eigenes Band.
 const ROLES: Role[] = [
-  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen" },
-  { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen mit Sonnenbrille vor einer verzierten Holztür" },
-  { href: "/lehre/", title: "Lehre", org: "1. Lehrjahr · Abschluss 2030", text: "Lehre als Mediamatikerin EFZ, Abschluss voraussichtlich 2030.", img: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult" },
+  { href: "/model/", title: "Model", org: "Editorial · Kampagne · Content", text: "Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids.", img: IMG.studioCreolen, alt: "Studio-Portrait von Ayleen Podgorny mit Creolen" },
+  { href: "/portfolio/", title: "Portfolio", org: "Social Media · SRF Kids · Gestaltung", text: "Head of Social Media bei Wendico, Podcast-Beiträge als SRF Kids Reporterin und eigene Projekte.", img: IMG.sonnenbrille, alt: "Ayleen Podgorny mit Sonnenbrille vor einer verzierten Holztür" },
+  { href: "/lehre/", title: "Lehre", org: "1. Lehrjahr · Abschluss 2030", text: "Lehre als Mediamatikerin EFZ, Abschluss voraussichtlich 2030.", img: IMG.praesentation, alt: "Ayleen Podgorny präsentiert am Rednerpult" },
 ];
 
 // Editorial-Reihe: vier Studio-Bilder, versetzt, mit leichter Parallaxe
@@ -48,17 +50,27 @@ export default function HomePage() {
       {/* Intro (Tiara): Unterschrift schreibt sich, Polaroid schwebt */}
       <section className="intro section bg-ivory">
         <div className="container">
-          <figure className="polaroid" data-speed="-0.12"><Img name={IMG.nachtSwLachend} alt="Ayleen lacht, Schwarz-Weiss" sizes="180px" /><figcaption>Zürich</figcaption></figure>
+          <figure className="polaroid" data-speed="-0.12"><Img name={IMG.nachtSwLachend} alt="Ayleen Podgorny lacht, Schwarz-Weiss-Foto am Abend" sizes="180px" /><figcaption>Zürich</figcaption></figure>
           <span className="script" data-sign>Hey, ich bin Ayleen</span>
           <Serif text="Mediamatik, Social Media und *Kamera*" />
           <div className="intro-grid">
-            <figure className="photo photo--45 reveal-img"><Img name={IMG.nachtFarbig} alt="Ayleen abends unter einer Strassenlaterne in Zürich" sizes="(max-width: 900px) 100vw, 40vw" /></figure>
+            <figure className="photo photo--45 reveal-img"><Img name={IMG.nachtFarbig} alt="Ayleen Podgorny abends unter einer Strassenlaterne in Zürich" sizes="(max-width: 900px) 100vw, 40vw" /></figure>
             <div>
               <div className="intro-text">
                 <R><p className="mono-caps">Mit zwölf stand ich zum ersten Mal vor der Kamera.</p></R>
                 <R delay={0.1}>
                   <p>Heute bin ich im 1. Lehrjahr als Mediamatikerin und verantworte Social Media bei Wendico.</p>
-                  <p style={{ marginTop: "1.5rem" }}><Link href="/lehre/" className="btn">Zur Lehre</Link></p>
+                </R>
+                <R delay={0.15} className="about-ayleen">
+                  <span className="kicker">Kurzprofil</span>
+                  <p>
+                    Ayleen Podgorny lebt in Zürich und ist Head of Social Media bei Wendico. Als <Link href="/model/">Model</Link> steht sie für Editorial, Kampagne, Beauty und Content vor der Kamera.
+                    Sie ist im 1. Lehrjahr als <Link href="/lehre/">Mediamatikerin EFZ</Link>, der Abschluss ist voraussichtlich 2030.
+                    Mit zwölf Jahren machte sie bei Filmkids eine Schauspiel- und Filmausbildung, 2023–2024 war sie <Link href="/portfolio/#srf-kids">SRF Kids Reporterin</Link>.
+                  </p>
+                </R>
+                <R delay={0.2}>
+                  <p><Link href="/lehre/" className="btn">Zur Lehre</Link></p>
                 </R>
               </div>
             </div>
@@ -110,6 +122,8 @@ export default function HomePage() {
 
       {/* Schaustück: Unterschrift zeichnet sich */}
       <SignatureDraw caption="Mediamatik, Social Media und Kamera" />
+
+      <Faq id="faq-home" path="/" items={FAQ_HOME} title="Kurz *gefragt*" />
 
       <CtaBand text="Für Shootings, Social Media, Workshops und Kooperationen." />
     </>

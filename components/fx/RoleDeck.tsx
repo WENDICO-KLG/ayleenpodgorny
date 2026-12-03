@@ -71,7 +71,7 @@ export default function RoleDeck({ roles }: { roles: Role[] }) {
                   <span className="kicker">{r.org}</span>
                   <h3>{r.title}</h3>
                   <p>{r.text}</p>
-                  <span className="more">Mehr <ArrowRight /></span>
+                  <span className="more">Mehr<span className="visually-hidden"> zu {r.title}</span> <ArrowRight /></span>
                 </div>
               </Link>
             ))}
