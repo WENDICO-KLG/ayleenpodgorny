@@ -35,7 +35,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={pageJsonLd({ name: "Start", path: "/", description: SITE_DESCRIPTION })} />
+      <JsonLd data={pageJsonLd({ name: "Start", path: "/", description: SITE_DESCRIPTION, type: "ProfilePage", image: { name: IMG.studioFrontal, alt: "Ayleen Podgorny im weissen Shirt vor grauem Studiohintergrund" } })} />
 
       {/* Hero-Bilder früh laden (LCP): je Breakpoint nur das passende Paar; React hebt die Links in den <head> */}
       <link rel="preload" as="image" type="image/webp" media="(min-width: 900px)" imageSrcSet={set("hero-wide-bg")} imageSizes="100vw" fetchPriority="high" />

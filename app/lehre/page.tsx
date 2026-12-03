@@ -3,7 +3,8 @@ import IndexRows from "@/components/fx/IndexRows";
 import TextMask from "@/components/fx/TextMask";
 import { Mix, R } from "@/components/Type";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
-import { IMG, SITE_URL } from "@/lib/site";
+import { ID } from "@/lib/schema";
+import { IMG } from "@/lib/site";
 import "./lehre.css";
 
 const DESC = "Ayleen Podgorny ist im 1. Lehrjahr als Mediamatikerin EFZ. Lehrbeginn 2026, Abschluss voraussichtlich 2030.";
@@ -20,7 +21,7 @@ const FIELDS = [
 export default function LehrePage() {
   return (
     <Page id="lehre">
-      <JsonLd data={pageJsonLd({ name: "Lehre", path: "/lehre/", description: DESC, extra: [{ "@type": "EducationalOccupationalCredential", name: "Mediamatikerin EFZ (in Ausbildung)", credentialCategory: "Berufliche Grundbildung EFZ", about: { "@id": `${SITE_URL}/#person` } }] })} />
+      <JsonLd data={pageJsonLd({ name: "Lehre", path: "/lehre/", description: DESC, image: { name: IMG.praesentation, alt: "Ayleen präsentiert am Rednerpult vor einer Leinwand" }, about: [ID.programm] })} />
       <PageHero index="03" kicker="Lehre · 1. Lehrjahr" title="Meine *Lehre*" lead="Seit 2026 bin ich in der Lehre als Mediamatikerin, aktuell im 1. Lehrjahr. Der Abschluss ist voraussichtlich 2030." img={IMG.praesentation} alt="Ayleen präsentiert am Rednerpult vor einer Leinwand" />
 
       {/* Meine Lehre */}

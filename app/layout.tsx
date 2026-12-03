@@ -9,7 +9,8 @@ import PageTransition from "@/components/fx/PageTransition";
 import RevealObserver from "@/components/fx/RevealObserver";
 import SmoothScroll from "@/components/fx/SmoothScroll";
 import { OG_IMAGE, ROBOTS } from "@/lib/seo";
-import { LINKEDIN, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WENDICO, absUrl, imgUrl } from "@/lib/site";
+import { siteGraph } from "@/lib/schema";
+import { SITE_NAME, SITE_URL, absUrl } from "@/lib/site";
 
 // Schriften liegen im Projekt (app/fonts, lateinische Subsets aus Google Fonts, OFL):
 // kein Abruf beim Build/Dev nötig, keine Anfrage an Google beim Besuch.
@@ -45,48 +46,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#6b1424", colorScheme: "light", width: "device-width", initialScale: 1 };
 
-// Strukturierte Daten (für Suchmaschinen und KI-Antwortmaschinen)
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: "de-CH",
-      publisher: { "@id": `${SITE_URL}/#person` },
-      creator: { "@type": "Organization", name: "Wendico", url: WENDICO },
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: SITE_NAME,
-      givenName: "Ayleen",
-      familyName: "Podgorny",
-      url: SITE_URL,
-      image: absUrl(imgUrl("bambus", 1080)),
-      description: SITE_DESCRIPTION,
-      jobTitle: ["Mediamatikerin in Ausbildung", "Head of Social Media", "Model"],
-      address: { "@type": "PostalAddress", addressLocality: "Zürich", addressRegion: "ZH", addressCountry: "CH" },
-      homeLocation: { "@type": "Place", name: "Zürich, Schweiz", geo: { "@type": "GeoCoordinates", latitude: 47.3769, longitude: 8.5417 } },
-      worksFor: [
-        { "@type": "Organization", name: "Wendico", url: WENDICO },
-      ],
-      alumniOf: [{ "@type": "Organization", name: "Filmkids" }],
-      knowsAbout: ["Mediamatik", "Social Media", "Content Creation", "Fotografie", "Video", "Präsentation", "Podcast", "Modeln"],
-      knowsLanguage: "de",
-      sameAs: [LINKEDIN],
-    },
-  ],
-};
+// Strukturierte Daten (Person, WebSite, Organisationen, Berufe): lib/schema.ts
+const jsonLd = siteGraph;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de-CH" className={`${serif.variable} ${ui.variable} ${script.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('gs');setTimeout(function(){if(!window.__apReady)d.classList.remove('js','gs')},4000)" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body>
         <a className="skip-link" href="#main">Zum Inhalt springen</a>

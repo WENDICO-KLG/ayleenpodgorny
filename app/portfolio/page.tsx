@@ -8,6 +8,7 @@ import { Mix, R } from "@/components/Type";
 import StoryPhone from "@/components/fx/StoryPhone";
 import WordRoll from "@/components/fx/WordRoll";
 import "@/components/fx/cards.css";
+import { portfolioGraph } from "@/lib/schema";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL, WENDICO, type ImgName } from "@/lib/site";
 import "./portfolio.css";
@@ -45,13 +46,9 @@ const JUMP = [
 ];
 
 export default function PortfolioPage() {
-  const ld = [
-    ...PROJECTS.map((p) => ({ "@type": "CreativeWork", name: p.title.replace(/\*/g, ""), description: p.text, url: p.href, creator: { "@id": `${SITE_URL}/#person` } })),
-    ...EPISODES.map((e) => ({ "@type": "PodcastEpisode", name: e.title, url: e.href, publisher: { "@type": "Organization", name: "SRF Kids" }, contributor: { "@id": `${SITE_URL}/#person` } })),
-  ];
   return (
     <Page id="portfolio">
-      <JsonLd data={pageJsonLd({ name: "Portfolio", path: "/portfolio/", description: DESC, extra: ld })} />
+      <JsonLd data={pageJsonLd({ name: "Portfolio", path: "/portfolio/", description: DESC, type: "CollectionPage", image: { name: IMG.workshop, alt: "Ayleen steht vor der Leinwand und hält ihren Social-Media-Workshop" }, mainEntity: `${SITE_URL}/portfolio/#arbeiten`, extra: portfolioGraph(PROJECTS, EPISODES) })} />
       <PageHero index="02" kicker="Portfolio" title="Ausgewählte *Arbeiten*" lead="Projekte aus der Lehre bei Swisscom, Social Media für Wendico und Podcast-Beiträge für SRF Kids." img={IMG.workshop} alt="Ayleen steht vor der Leinwand und hält ihren Social-Media-Workshop" />
 
       {/* Überblick */}
