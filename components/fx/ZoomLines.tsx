@@ -30,7 +30,7 @@ export default function ZoomLines({ img, kicker, lines }: { img: ImgName; kicker
   return (
     <section ref={root} className="zoom" data-own aria-label={lines.join(" ")}>
       <div className="zoom-sticky">
-        <div className="zoom-media"><Img name={img} alt="" sizes="100vw" /><span className="zoom-shade" /></div>
+        <div className="zoom-media" aria-hidden="true"><Img name={img} alt="" sizes="100vw" /><span className="zoom-shade" /></div>
         <div className="container zoom-text">
           <span className="kicker zoom-kicker">{kicker}</span>
           <p className="zoom-lines" aria-hidden="true">

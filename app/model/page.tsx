@@ -51,7 +51,7 @@ export default function ModelPage() {
   return (
     <Page id="model">
       <JsonLd data={pageJsonLd({ name: "Model", path: "/model/", description: DESC })} />
-      <PageHero index="01" kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" lead="Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids." img={IMG.studioSwSitzend} alt="Schwarz-Weiss-Studioportrait: Ayleen sitzt und lächelt in die Kamera" />
+      <PageHero index="01" kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" lead="Ich bin Ayleen Podgorny, Model aus Zürich. Mein Ausdruck kommt aus der Schauspiel- und Filmausbildung bei Filmkids." img={IMG.studioSwSitzend} alt="Schwarz-Weiss-Studioportrait: Ayleen Podgorny sitzt und lächelt in die Kamera" />
 
       <section className="panel section">
         <div className="container split split--wl split--center">
@@ -64,10 +64,11 @@ export default function ModelPage() {
               <div><dt>Hintergrund</dt><dd>Schauspiel- und Filmausbildung bei Filmkids</dd></div>
               <div><dt>Stärken</dt><dd>Ausdruck, Haltung, Ausdauer am Set</dd></div>
             </R>
+            <R><p style={{ marginBottom: "1.5rem" }}>Arbeiten hinter der Kamera, von Social Media bis zu den SRF-Kids-Beiträgen, zeigt mein <Link href="/portfolio/">Portfolio</Link>.</p></R>
             <R><Link href="/kontakt/" className="btn">Shooting anfragen <ArrowRight /></Link></R>
           </div>
           <figure className="sp-figure">
-            <div className="photo photo--45"><Img name={IMG.studioHocke} alt="Ayleen hockt im weissen Shirt vor grauem Studiohintergrund" sizes="(max-width: 899px) calc(100vw - 2.5rem), 38vw" /></div>
+            <div className="photo photo--45"><Img name={IMG.studioHocke} alt="Ayleen Podgorny hockt im weissen Shirt vor grauem Studiohintergrund" sizes="(max-width: 899px) calc(100vw - 2.5rem), 38vw" /></div>
             <figcaption>Studio-Shooting, Zürich</figcaption>
           </figure>
         </div>

@@ -85,7 +85,7 @@ export function NextPages({ items }: { items: { href: string; label: string; tit
           {items.map((a, i) => (
             <li key={a.href} className="np-item" data-speed={i % 2 ? "-0.06" : "0.04"}>
               <Link href={a.href} className="np-card">
-                <span className="np-media"><Img name={a.img} alt="" sizes="(max-width: 699px) calc(100vw - 2.5rem), 44vw" /></span>
+                <span className="np-media" aria-hidden="true"><Img name={a.img} alt="" sizes="(max-width: 699px) calc(100vw - 2.5rem), 44vw" /></span>
                 <span className="np-meta">
                   <span className="kicker">{a.label}</span>
                   <span className="np-title">{a.title}</span>

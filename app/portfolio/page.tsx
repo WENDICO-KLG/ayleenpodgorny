@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Arrows";
-import { CtaBand, Facts, Head, Page, PageHero } from "@/components/Blocks";
+import { CtaBand, Facts, Head, NextPages, Page, PageHero } from "@/components/Blocks";
 import { BarChart, Wave } from "@/components/Graphics";
 import { IconExternal, IconPlay } from "@/components/Icons";
 import Img from "@/components/Img";
@@ -11,8 +11,9 @@ import "@/components/fx/cards.css";
 import { JsonLd, pageJsonLd, pageMeta } from "@/lib/seo";
 import { IMG, SITE_URL, WENDICO, type ImgName } from "@/lib/site";
 import "./portfolio.css";
+import "@/components/content.css";
 
-const DESC = "Portfolio von Ayleen Podgorny: Projekte aus der Lehre bei Swisscom (Workshop «Make it Click!», Flyer, Visitenkarte, Kennenlern-Bingo), Social Media als Head of Social Media bei Wendico und Podcast-Beiträge als SRF Kids Reporterin 2023–2024.";
+const DESC = "Portfolio von Ayleen Podgorny: Projekte aus der Lehre als Mediamatikerin (Workshop «Make it Click!», Flyer, Visitenkarte, Kennenlern-Bingo), Social Media als Head of Social Media bei Wendico und Podcast-Beiträge als SRF Kids Reporterin 2023–2024.";
 export const metadata = pageMeta({ title: "Portfolio", description: DESC, path: "/portfolio/", image: IMG.workshop });
 
 // Projekte aus der Lehre bei Swisscom (ids = Sprungmarken, verlinkt von /lehre/)
@@ -38,6 +39,11 @@ const EPISODES = [
   { kind: "Podcast", title: "So ist es, die Periode zu haben", text: "Offen und altersgerecht erklärt.", href: "https://www.srf.ch/kids/podcast-srf-kids-reporter-in-so-ist-es-die-periode-zu-haben" },
 ];
 
+const NEXT: { href: string; label: string; title: string; img: ImgName }[] = [
+  { href: "/model/", label: "Vor der Kamera", title: "Model", img: IMG.studioSwSitzend },
+  { href: "/lehre/", label: "Mediamatik", title: "Lehre", img: IMG.praesentation },
+];
+
 const JUMP = [
   { href: "#swisscom", label: "Lehre bei Swisscom" },
   { href: "#social-media", label: "Social Media · Wendico" },
@@ -52,7 +58,7 @@ export default function PortfolioPage() {
   return (
     <Page id="portfolio">
       <JsonLd data={pageJsonLd({ name: "Portfolio", path: "/portfolio/", description: DESC, extra: ld })} />
-      <PageHero index="02" kicker="Portfolio" title="Ausgewählte *Arbeiten*" lead="Projekte aus der Lehre bei Swisscom, Social Media für Wendico und Podcast-Beiträge für SRF Kids." img={IMG.workshop} alt="Ayleen steht vor der Leinwand und hält ihren Social-Media-Workshop" />
+      <PageHero index="02" kicker="Portfolio" title="Ausgewählte *Arbeiten*" lead="Arbeiten von Ayleen Podgorny: Projekte aus der Lehre, Social Media für Wendico und Podcast-Beiträge für SRF Kids." img={IMG.workshop} alt="Ayleen Podgorny steht vor der Leinwand und hält ihren Social-Media-Workshop «Make it Click!»" />
 
       {/* Überblick */}
       <section className="panel section">
@@ -107,12 +113,12 @@ export default function PortfolioPage() {
           <div>
             <R><span className="kicker">Head of Social Media · Wendico</span></R>
             <R><Mix text="Ich verantworte die Kanäle von *Wendico*." /></R>
-            <R><p className="lead" style={{ margin: "1.25rem 0 1.75rem" }}>Ideen, Redaktionsplan, Foto- und Videoproduktion und Auswertung: von der ersten Idee bis zum veröffentlichten Beitrag, mit eigenem Blick durch die Kamera.</p></R>
+            <R><p className="lead" style={{ margin: "1.25rem 0 1.75rem" }}>Ideen, Redaktionsplan, Foto- und Videoproduktion und Auswertung: von der ersten Idee bis zum veröffentlichten Beitrag, mit eigenem Blick durch die Kamera. Wie ich selbst vor der Kamera stehe, zeigt das <Link href="/model/">Model-Portfolio</Link>.</p></R>
             <R><a href={WENDICO} className="btn-rect" target="_blank" rel="noopener noreferrer">wendico.ch<span className="visually-hidden"> (öffnet in neuem Tab)</span> <IconExternal /></a></R>
           </div>
           <div>
             <R as="figure" className="sp-figure">
-              <div className="photo pf-photo"><Img name={IMG.berge} alt="Ayleen fotografiert ein Bergpanorama mit dem Handy" sizes="(max-width: 899px) calc(100vw - 2.5rem), 42vw" /></div>
+              <div className="photo pf-photo"><Img name={IMG.berge} alt="Ayleen Podgorny fotografiert ein Bergpanorama mit dem Handy" sizes="(max-width: 899px) calc(100vw - 2.5rem), 42vw" /></div>
             </R>
             <R delay={0.1}>
               <span className="kicker" style={{ margin: "1.5rem 0 1rem" }}>Formate</span>
@@ -149,7 +155,7 @@ export default function PortfolioPage() {
                 <a className="track" href={e.href} target="_blank" rel="noopener noreferrer">
                   <span className="track-num" aria-hidden="true">0{i + 1}</span>
                   <span className="track-main">
-                    <span className="kicker">{e.kind}</span>
+                    <span className="kicker">{e.kind} · SRF Kids</span>
                     <h3>{e.title}</h3>
                     <p>{e.text}</p>
                   </span>
@@ -159,6 +165,7 @@ export default function PortfolioPage() {
               </R>
             ))}
           </ol>
+          <R><p className="src-note">Quelle: <cite>SRF Kids</cite>, Beiträge veröffentlicht auf <a href="https://www.srf.ch/kids" target="_blank" rel="noopener noreferrer">srf.ch/kids<span className="visually-hidden"> (öffnet in neuem Tab)</span></a>.</p></R>
         </div>
       </section>
 
@@ -178,6 +185,8 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      <NextPages items={NEXT} />
 
       <CtaBand title="Ein Projekt im *Kopf?*" text="Gestaltung, Content oder ein Auftritt: Schreib mir." />
     </Page>

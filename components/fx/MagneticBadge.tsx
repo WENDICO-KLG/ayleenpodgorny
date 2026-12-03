@@ -49,7 +49,7 @@ export default function MagneticBadge({ ring, href, label, caption }: { ring: st
             <defs><path id="mb-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
             <text><textPath href="#mb-circle" textLength="489">{chars}</textPath></text>
           </svg>
-          <img className="mb-mono" src="/brand/monogramm-ap-weiss.png" alt="" width="569" height="602" loading="lazy" decoding="async" />
+          <img className="mb-mono" src="/brand/monogramm-ap-weiss.png" alt="" aria-hidden="true" width="569" height="602" loading="lazy" decoding="async" />
           <span className="visually-hidden">{label}</span>
         </a>
         <p className="mb-cap kicker">{caption}</p>
