@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL, absUrl, imgUrl, type ImgName } from "@/lib/site";
+import { pageGraph, type PageGraphInput } from "@/lib/schema";
+import { SITE_NAME, absUrl, imgUrl, type ImgName } from "@/lib/site";
 
 // Metadaten pro Seite: Titel, Beschreibung, Canonical, Open-Graph-Bild
 export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image: ImgName }): Metadata {
@@ -13,35 +14,14 @@ export function pageMeta({ title, description, path, image }: { title: string; d
   };
 }
 
-// Breadcrumb + WebPage als JSON-LD
-export function pageJsonLd({ name, path, description, extra = [] }: { name: string; path: string; description: string; extra?: object[] }) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${SITE_URL}${path}#webpage`,
-        url: `${SITE_URL}${path}`,
-        name: `${name} | ${SITE_NAME}`,
-        description,
-        inLanguage: "de-CH",
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#person` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Start", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
-        ],
-      },
-      ...extra,
-    ],
-  };
+// WebPage (+ Breadcrumb, Hauptbild, Zusatzknoten) als JSON-LD – Bausteine in lib/schema.ts
+export function pageJsonLd(input: PageGraphInput) {
+  return pageGraph(input);
 }
 
+// JSON-LD-Script; "<" wird maskiert, damit kein Text das Script-Tag schliessen kann
 export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
 export { absUrl };

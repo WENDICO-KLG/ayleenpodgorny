@@ -50,7 +50,7 @@ const NEXT: { href: string; label: string; title: string; img: ImgName }[] = [
 export default function ModelPage() {
   return (
     <Page id="model">
-      <JsonLd data={pageJsonLd({ name: "Model", path: "/model/", description: DESC })} />
+      <JsonLd data={pageJsonLd({ name: "Model", path: "/model/", description: DESC, image: { name: IMG.studioSwSitzend, alt: "Schwarz-Weiss-Studioportrait: Ayleen sitzt und lächelt in die Kamera" } })} />
       <PageHero index="01" kicker="Editorial · Kampagne · Content" title="Vor der *Kamera*" lead="Ausdruck aus der Schauspiel- und Filmausbildung bei Filmkids." img={IMG.studioSwSitzend} alt="Schwarz-Weiss-Studioportrait: Ayleen sitzt und lächelt in die Kamera" />
 
       <section className="panel section">

@@ -17,7 +17,7 @@ export default function KontaktPage() {
   ];
   return (
     <Page id="kontakt">
-      <JsonLd data={pageJsonLd({ name: "Kontakt", path: "/kontakt/", description: DESC, extra: [{ "@type": "ContactPage", name: "Kontakt" }] })} />
+      <JsonLd data={pageJsonLd({ name: "Kontakt", path: "/kontakt/", description: DESC, type: "ContactPage", image: { name: IMG.nachtFarbig, alt: "Ayleen abends unter einer Strassenlaterne, in warmem Licht" } })} />
       <section className="contact dark">
         <div className="contact-text">
           <span className="kicker">Kontakt</span>
