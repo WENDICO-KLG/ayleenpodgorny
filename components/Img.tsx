@@ -1,4 +1,4 @@
-import { preload } from "react-dom";
+import HeroPreload from "@/components/HeroPreload";
 import images from "@/lib/images.json";
 import { FOCUS, type ImgName } from "@/lib/site";
 
@@ -8,7 +8,7 @@ const DATA = images as Record<string, Meta>;
 // Responsives Bild: WebP in mehreren Breiten + JPEG/PNG-Fallback, Bildfokus aus lib/site.ts.
 // sizes beschreibt die angezeigte Breite (Standard: volle Breite auf Mobile, halbe auf Desktop).
 // priority = LCP-Bild (Seiten-Hero): eager + fetchpriority=high + <link rel=preload imagesrcset> im <head>
-// (React hebt preload() in den Head, auch bei Server-Rendering). Sonst lazy + decoding=async.
+// (über components/HeroPreload, damit Prefetches anderer Seiten ihn nicht mitladen). Sonst lazy + decoding=async.
 // width/height kommen aus lib/images.json → Seitenverhältnis steht vor dem Laden fest (kein CLS).
 export default function Img({
   name, alt, sizes = "(max-width: 800px) 100vw, 50vw", priority = false, className, style,
@@ -16,8 +16,9 @@ export default function Img({
   const meta = DATA[name];
   const srcSet = meta.widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(", ");
   const fallback = meta.alpha ? `/img/${name}.png` : `/img/${name}.jpg`;
-  if (priority) preload(`/img/${name}-${meta.widths[0]}.webp`, { as: "image", type: "image/webp", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
   return (
+    <>
+    {priority && <HeroPreload href={`/img/${name}-${meta.widths[0]}.webp`} srcSet={srcSet} sizes={sizes} />}
     <picture>
       <source type="image/webp" srcSet={srcSet} sizes={sizes} />
       <img
@@ -32,5 +33,6 @@ export default function Img({
         style={{ objectPosition: FOCUS[name] ?? "50% 30%", ...style }}
       />
     </picture>
+    </>
   );
 }
