@@ -2,7 +2,7 @@
 import images from "./images.json";
 
 export const SITE_NAME = "Ayleen Podgorny";
-export const SITE_URL = "https://ayleenpodgorny.ch"; // vor dem Livegang anpassen
+export const SITE_URL = "https://ayleenpodgorny.ch"; // Production-Domain (www → 301 apex)
 
 // Indexierung nur auf Production. DEPLOY_CONTEXT = Netlify-Variable CONTEXT, beim Build über next.config.ts (env)
 // eingesetzt: "production" | "deploy-preview" | "branch-deploy" | "dev" | "" (lokaler Build).

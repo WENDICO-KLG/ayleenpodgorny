@@ -14,7 +14,7 @@ content visible without JS). Ayleen is a minor: tasteful, no private photos.
   and the "08-editorial" images (ed-*.webp: ed-blazer, ed-kinn, ed-sitzend, ed-close, ed-kamera, ed-wide) must no longer be used.
   AI only for utility edits (background removal/cutouts, e.g. tools/freistellen.swift with Apple Vision).
 - Never push, never merge to main, never deploy to production (--prod), no DNS changes. Draft deploys only.
-- Password protection (proxy.ts, SITE_USERNAME/SITE_PASSWORD) must keep working. Never print secrets.
+- Login removed at go-live (2026-12-04): proxy.ts only handles noindex outside production. Never print secrets.
 - Read AGENTS.md: Next.js 16 has breaking changes, check node_modules/next/dist/docs before writing code.
 
 ## Hero (home) – must match reference /Users/panat.ruangsri/JARVIS/workspace/uploads/2026-11-29/864ba253-image.png
