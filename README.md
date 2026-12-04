@@ -1,6 +1,6 @@
 # Ayleen Podgorny – Personal-Brand-Website
 
-Next.js 16 (App Router, TypeScript) mit serverseitigem Passwortschutz. Design nach den Vorlagen «Tiara Coaching» (helles Editorial) und «Midnight Maven» (Bordeaux, Mischtitel, Cream-Panels). Weiches Scrollen mit `lenis`, Scroll-Effekte mit GSAP (ScrollTrigger, SplitText, DrawSVG). Alle Effekte respektieren `prefers-reduced-motion`; ohne JS bleibt alles sichtbar.
+Next.js 16 (App Router, TypeScript), öffentlich ohne Login. Design nach den Vorlagen «Tiara Coaching» (helles Editorial) und «Midnight Maven» (Bordeaux, Mischtitel, Cream-Panels). Weiches Scrollen mit `lenis`, Scroll-Effekte mit GSAP (ScrollTrigger, SplitText, DrawSVG). Alle Effekte respektieren `prefers-reduced-motion`; ohne JS bleibt alles sichtbar.
 
 ## Entwickeln
 
@@ -12,7 +12,7 @@ npm start          # Produktionsserver
 npm run typecheck
 ```
 
-Lege die Zugangsdaten in `.env.local` ab. Der Loginname steht in `SITE_USERNAME`, das Passwort in `SITE_PASSWORD`; die Datei wird nicht eingecheckt. Der Serverbetrieb ist erforderlich, ein statischer Export ist mit Passwortschutz nicht möglich. Für den Livebetrieb muss HTTPS aktiviert sein.
+Die Website ist öffentlich (kein Passwortschutz mehr). `proxy.ts` setzt nur noch `X-Robots-Tag: noindex, nofollow` ausserhalb von Production (Netlify `CONTEXT` ≠ `production`) und auf `<name>--<site>.netlify.app`-Hosts. Indexiert wird nur der Production-Build auf https://ayleenpodgorny.ch.
 
 ## Schriften
 
