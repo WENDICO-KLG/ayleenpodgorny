@@ -1,2 +1,7 @@
 [build]
   publish = ".next"
+
+# Der Wert der alten (nicht mehr genutzten) Variable SITE_USERNAME kommt als normaler Text auf der Website vor.
+# Solange die Variable auf Netlify existiert, würde der Secrets-Scan den Build sonst abbrechen.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SITE_USERNAME"
