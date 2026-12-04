@@ -42,7 +42,19 @@ export default function Motion() {
       }
       return () => { st.kill(); split?.revert(); };
     });
-    return () => mm.revert();
+    // Seitenhöhe ändert sich ohne Fenster-Resize (FAQ auf/zu, Akkordeon, Galerie-Filter): ScrollTrigger kennt
+    // sonst veraltete Start/End-Positionen (z. B. Footer-Schriftzug blieb nach Schliessen einer FAQ halb verdeckt).
+    let lastH = document.body.offsetHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.offsetHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    return () => { mm.revert(); ro.disconnect(); window.clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
